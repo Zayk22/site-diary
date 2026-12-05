@@ -155,7 +155,7 @@ Workspace rules that apply to every task:
     - Assert each function leaves its input deeply equal before and after. Cover deleting the last site (current site becomes null).
     - _Requirements: 1.5, 1.7, 2.9, 4.10_
 
-- [ ] 6. Implement the Report_Builder (`lib/report.ts`)
+- [x] 6. Implement the Report_Builder (`lib/report.ts`)
   - [ ] 6.1 Implement `buildReport`
     - Build optional lines, drop empty ones with their labels, then join with `\n`.
     - Leave out the photo count when it is 0. Leave out the materials section and its heading when there are no open requests. Skip delivered requests.
