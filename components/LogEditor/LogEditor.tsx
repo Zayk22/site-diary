@@ -24,8 +24,8 @@ import { WorkersStepper } from './WorkersStepper';
 const BAD_DATE = 'Please enter a valid date, like 2025-03-21.';
 
 export interface LogEditorProps {
-  /** Called after a log was saved. The app uses it to open the Report screen. */
-  onSaved?: () => void;
+  /** Called after a log was saved, with the saved log. The app uses it to open the Report screen. */
+  onSaved?: (saved: { id: string; logDate: string }) => void;
   /** Called with the report preview text each time the form changes, and with '' when the editor closes. */
   onPreviewChange?: (text: string) => void;
 }
@@ -139,7 +139,10 @@ function LogEditorForm({
   }
 
   function save() {
+    // The provider keeps the id of a saved log and uses this one only for a new log.
+    const logId = existing?.id ?? newId();
     const result = saveLog({
+      id: logId,
       siteId: site.id,
       logDate: date,
       weather: values.weather,
@@ -151,7 +154,7 @@ function LogEditorForm({
     if (result.ok) {
       setErrors({});
       setFormError(null);
-      onSaved?.();
+      onSaved?.({ id: logId, logDate: date });
       return;
     }
     showSaveError(result);

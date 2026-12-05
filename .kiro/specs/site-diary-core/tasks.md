@@ -403,15 +403,15 @@ Workspace rules that apply to every task:
     - Assert the form offers exactly the five Units, three Urgencies and three Statuses, each as text.
     - _Requirements: 4.2, 4.3, 4.4, 10.10_
 
-- [ ] 20. Build the report screen and Sender
-  - [ ] 20.1 Implement the Sender
+- [x] 20. Build the report screen and Sender
+  - [x] 20.1 Implement the Sender
     - Create `components/Report/senderActions.ts`: logic that takes the report text, the photos and an injected `navigator`-like object, and decides what to offer. This keeps the capability checks testable in the node environment.
     - Copy: write to the clipboard and show a "copied" Notice. If the clipboard is blocked, show the text in a selectable box and ask the user to copy by hand.
     - Open in WhatsApp: open `buildWhatsAppLink(text)`. Make no other network call.
     - Share: show the button only where file sharing works, and send the text with the photos (text alone when there are no photos). If the user cancels, change nothing and show no error. If sharing fails, show a Notice and offer Copy. Where file sharing is not supported, show a Notice and offer Copy.
     - _Requirements: 6.1, 6.2, 6.3, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 10.12_
 
-  - [ ] 20.2 Implement the report screen
+  - [x] 20.2 Implement the report screen
     - Build the text with `buildReport`, using `sortMaterialRequests` on the open requests of the Current_Site. Show the exact text the Sender will send. Include the Sender controls.
     - _Requirements: 5.1, 5.2, 5.8, 5.15_
 

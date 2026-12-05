@@ -1305,3 +1305,183 @@ textarea.field-control {
     grid-template-columns: minmax(0, 1060px);
   }
 }
+
+/* ---------- Report screen (task 20) ---------- */
+
+/*
+  Bottom padding of the Report screen when the pinned bar is shown (below 1100px).
+    tabs 68px + tab border 3px                          = 71px
+    bar: 3px border + 12px + 56px + 12px gap + 56px + 12px = 151px
+    air above the bar                                    = 16px
+    total                                                = 238px
+  The Share label can wrap to two lines in a half-width button (about 14px more per
+  extra line), so another 24px is added: 71 + 151 + 16 + 24 = 262px.
+  These rules come after .page-with-action so they win at the same specificity. */
+.page-with-action-tall {
+  padding-bottom: calc(var(--tabs-height) + 3px + 151px + 16px + 24px);
+}
+
+/* Below 1100px the status panel is off. display: none also hides it from screen readers. */
+.report-status-slot {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .page-with-action-tall {
+    padding-bottom: calc(var(--tabs-height) + 3px + 151px + 16px + 24px);
+  }
+}
+
+/* From 1100px the buttons live in the status panel, so there is no pinned bar. */
+@media (min-width: 1100px) {
+  .page-with-action-tall {
+    padding-bottom: 32px;
+  }
+
+  .report-action-bar {
+    display: none;
+  }
+
+  .report-status-slot {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: calc(var(--chrome-height) + 32px);
+  }
+
+  .report-status {
+    box-sizing: border-box;
+    padding: 24px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .report-status-title {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+  }
+}
+
+.report-lead {
+  font-weight: 700;
+}
+
+/* The slip: paper-white block, 3px ink outline, plain monospace text. It scrolls with the page. */
+.report-slip {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 var(--gap);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.report-slip-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 44px 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A label only. Yellow fill, ink text. */
+.report-stamp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--tape);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.report-photos {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.report-photos-note {
+  margin: 0 0 var(--gap);
+}
+
+/* The text box that shows when the device would not copy. */
+.report-manual-box {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+/* Send buttons: WhatsApp on its own row, then Copy (and Share) side by side. */
+.send-buttons {
+  display: grid;
+  gap: 12px;
+}
+
+.send-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.send-row-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.send-row-two .btn {
+  padding-left: 6px;
+  padding-right: 6px;
+  font-size: 18px;
+}
+
+.report-status .send-buttons {
+  margin-top: 20px;
+}
+
+/* Status checklist: icon, label and the words Recorded / Not recorded. */
+.status-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.status-row-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.status-row-label {
+  flex: 1 1 auto;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.status-row-word {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+}

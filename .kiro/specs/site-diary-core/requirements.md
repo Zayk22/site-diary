@@ -158,6 +158,7 @@ Assumptions made in this document:
 8. IF sharing fails for a reason other than the user cancelling, THEN THE Sender SHALL show a Notice that states the share failed and SHALL offer the Copy button.
 9. WHEN the Daily_Log has 0 Photos, THE Sender SHALL share the Report text alone.
 10. THE Sender SHALL make no network call other than opening the WhatsApp link that the user chose.
+11. THE Site_Diary SHALL state on the Report screen, in words, that Photos are not included in the WhatsApp message and must be sent separately from the gallery.
 
 ### Requirement 7: Browse history
 

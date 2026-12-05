@@ -579,6 +579,7 @@ Error handling follows one rule throughout: a failure is reported with a Notice 
 | Chosen file is not a readable image | `Photo_Manager` UI, via `HTMLImageElement`/`createImageBitmap` failure | Skip that file, continue with the rest of the batch, and show a Notice naming the skipped file. |
 | Clipboard API missing or blocked | `Sender` UI | Fall back to a visible, selectable text box containing the Report text, with a Notice asking the user to select and copy by hand. |
 | Web Share unsupported, user cancels, or share fails | `Sender` UI | Unsupported: show Notice + Copy fallback before the user even tries. Cancel: leave the screen as-is, no Notice. Other failure: Notice "share failed" + Copy fallback. |
+| Photos cannot travel in a WhatsApp link (Requirement 6.11) | Report screen | A plain line under the report says Photos are not included in the WhatsApp message and must be sent separately from the gallery. |
 | Import file is invalid JSON or wrong shape | `exportFile.decodeExportFile` → `textStore.importAppData` | Return `{ ok: false, reason }` before touching stored data; UI shows a Notice naming why the file can't be used. |
 | Any validation failure on a form field (date, worker count, quantity, names) | Validators in `lib/validation.ts` (and `lib/date.ts` for dates), called from the component | Reject the save, keep the field's previous value, show inline error text linked to the field via `aria-describedby` (Requirement 10.11). |
 

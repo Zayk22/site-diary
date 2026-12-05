@@ -146,3 +146,53 @@ export function PlusIcon() {
     </Icon>
   );
 }
+
+/** Check mark. */
+export function CheckIcon() {
+  return (
+    <Icon>
+      <path d="M4 12.5l5 5L20 6.5" />
+    </Icon>
+  );
+}
+
+/** Dash: nothing recorded. */
+export function DashIcon() {
+  return (
+    <Icon>
+      <path d="M6 12h12" />
+    </Icon>
+  );
+}
+
+/** Two sheets: copy. */
+export function CopyIcon() {
+  return (
+    <Icon>
+      <path d="M8 8h12v13H8z" />
+      <path d="M16 8V3H4v13h4" />
+    </Icon>
+  );
+}
+
+/** Arrow leaving a box: open or send. */
+export function SendIcon() {
+  return (
+    <Icon>
+      <path d="M10 5H4v15h15v-6" />
+      <path d="M13 4h7v7M20 4l-9 9" />
+    </Icon>
+  );
+}
+
+/** Three linked points: share. */
+export function ShareIcon() {
+  return (
+    <Icon>
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="6" r="2.5" />
+      <circle cx="18" cy="18" r="2.5" />
+      <path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6" />
+    </Icon>
+  );
+}

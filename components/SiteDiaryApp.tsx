@@ -10,6 +10,7 @@ import { SiteDiaryProvider, useSiteDiary } from '@/components/SiteDiaryProvider'
 import { EmptyState } from '@/components/SampleLoader';
 import { LogEditor } from '@/components/LogEditor';
 import { MaterialManager } from '@/components/MaterialManager';
+import { ReportScreen } from '@/components/Report';
 import { SiteManager } from '@/components/SiteManager';
 import { TapeStrip } from '@/components/TapeStrip';
 import { Button } from '@/components/ui/Button';
@@ -24,14 +25,26 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
+/** The log the Report screen was opened for. Cleared when the user picks a tab. */
+interface ReportTarget {
+  id: string;
+  logDate: string;
+}
+
 function ScreenContent({
   screen,
   onSaved,
   onPreviewChange,
+  reportTarget,
+  statusSlot,
+  onGoToLog,
 }: {
   screen: ScreenId;
-  onSaved: () => void;
+  onSaved: (saved: ReportTarget) => void;
   onPreviewChange: (text: string) => void;
+  reportTarget: ReportTarget | null;
+  statusSlot: HTMLElement | null;
+  onGoToLog: () => void;
 }) {
   switch (screen) {
     case 'log':
@@ -41,7 +54,14 @@ function ScreenContent({
     case 'materials':
       return <MaterialManager />;
     case 'report':
-      return <Placeholder title="Report" />;
+      return (
+        <ReportScreen
+          selectedLogId={reportTarget?.id ?? null}
+          selectedLogDate={reportTarget?.logDate ?? null}
+          statusSlot={statusSlot}
+          onGoToLog={onGoToLog}
+        />
+      );
     case 'data':
       return <Placeholder title="Data" />;
   }
@@ -84,6 +104,10 @@ function Shell() {
   const [managingSites, setManagingSites] = useState(false);
   // Report text for the preview column. The Log editor keeps it up to date while it is open.
   const [previewText, setPreviewText] = useState('');
+  // The log just saved, so "Save and see report" lands on that log.
+  const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
+  // Where the Report screen draws its status panel (the second column from 1100px).
+  const [statusSlot, setStatusSlot] = useState<HTMLElement | null>(null);
   const { data, addSite, loadSample } = useSiteDiary();
   const noSites = data.sites.length === 0;
   const current = data.sites.find((s) => s.id === data.currentSiteId) ?? null;
@@ -98,6 +122,7 @@ function Shell() {
   // Shared by the bottom tabs and the side rail.
   const selectScreen = (id: ScreenId) => {
     setManagingSites(false);
+    setReportTarget(null);
     setScreen(id);
   };
 
@@ -106,7 +131,17 @@ function Shell() {
   // The Log and Materials screens have a pinned action bar, which needs extra room below.
   const hasActionBar =
     !showEmpty && !showManager && (screen === 'log' || screen === 'materials') && current !== null;
-  const pageClass = ['page', showPreview ? 'page-has-preview' : '', hasActionBar ? 'page-with-action' : '']
+  // The Report screen has two columns from 1100px (slip and status panel) and a taller
+  // pinned bar (two rows of buttons) below that. The bar only shows when there is a log.
+  const showReport = !showEmpty && !showManager && screen === 'report';
+  const reportHasLog =
+    showReport && current !== null && data.dailyLogs.some((l) => l.siteId === current.id);
+  const pageClass = [
+    'page',
+    showPreview || showReport ? 'page-has-preview' : '',
+    hasActionBar || reportHasLog ? 'page-with-action' : '',
+    reportHasLog ? 'page-with-action-tall' : '',
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -137,13 +172,20 @@ function Shell() {
               ) : (
                 <ScreenContent
                   screen={screen}
-                  onSaved={() => setScreen('report')}
+                  onSaved={(saved) => {
+                    setReportTarget(saved);
+                    setScreen('report');
+                  }}
                   onPreviewChange={setPreviewText}
+                  reportTarget={reportTarget}
+                  statusSlot={statusSlot}
+                  onGoToLog={() => selectScreen('log')}
                 />
               )}
             </main>
           </div>
           {showPreview ? <ReportPreviewPanel text={previewText} /> : null}
+          {showReport ? <div className="report-status-slot" ref={setStatusSlot} /> : null}
         </div>
       </div>
       <BottomTabs active={screen} noneActive={managingSites} onSelect={selectScreen} />
