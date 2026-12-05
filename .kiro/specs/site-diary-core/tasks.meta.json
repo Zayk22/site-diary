@@ -84,6 +84,18 @@
         "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
         "timestamp": 1796463950821
       }
+    ],
+    "7. Implement WhatsApp links (`lib/whatsapp.ts`)": [
+      {
+        "executionId": "2b6c85d2-9171-4817-8847-ee23ff3332d4",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796465276027
+      },
+      {
+        "executionId": "2b6c85d2-9171-4817-8847-ee23ff3332d4",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796465314474
+      }
     ]
   }
 }

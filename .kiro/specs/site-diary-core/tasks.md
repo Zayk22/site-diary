@@ -187,7 +187,7 @@ Workspace rules that apply to every task:
     - Cover a full report, a minimal report (work done only), and a report with no open requests, with exact expected text.
     - _Requirements: 5.2, 5.3, 5.4, 5.5, 11.5_
 
-- [ ] 7. Implement WhatsApp links (`lib/whatsapp.ts`)
+- [x] 7. Implement WhatsApp links (`lib/whatsapp.ts`)
   - [ ] 7.1 Implement link encoding and decoding
     - Write `buildWhatsAppLink` (encode with `encodeURIComponent` into the `text=` parameter) and `decodeWhatsAppMessage`.
     - _Requirements: 6.3, 6.4_
