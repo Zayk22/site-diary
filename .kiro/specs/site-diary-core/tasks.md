@@ -223,7 +223,7 @@ Workspace rules that apply to every task:
     - Mock `document.createElement('canvas')` and the image loader. Check the canvas size, the quality argument, and the error for a non-image file.
     - _Requirements: 3.4, 3.6, 3.10_
 
-- [ ] 9. Implement the Export_File codec and Text_Store
+- [x] 9. Implement the Export_File codec and Text_Store
   - [ ] 9.1 Implement `lib/exportFile.ts`
     - Write `encodeExportFile` (drops `currentSiteId` and photos) and `decodeExportFile`. It checks JSON, `version === 1`, required fields and enum values, and returns a reason in plain words on failure.
     - _Requirements: 8.10, 8.12, 8.13, 8.17_
