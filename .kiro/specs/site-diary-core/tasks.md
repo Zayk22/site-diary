@@ -261,7 +261,7 @@ Workspace rules that apply to every task:
     - Use the in-memory `localStorage` stand-in. Cover missing data, corrupt data left unchanged until the next save, `setItem` throwing, and a few fixed Export_File examples.
     - _Requirements: 8.5, 8.6, 8.7, 8.12, 8.13, 11.5_
 
-- [ ] 10. Implement the Photo_Store (`lib/storage/photoStore.ts`)
+- [x] 10. Implement the Photo_Store (`lib/storage/photoStore.ts`)
   - [ ] 10.1 Implement the photo store
     - Write `putPhoto` (returns a reason on failure), `getPhoto` (resolves `undefined` when missing), `deletePhoto`, `deletePhotosForLog` and `isIndexedDbAvailable`.
     - Import nothing from the interface layer.
