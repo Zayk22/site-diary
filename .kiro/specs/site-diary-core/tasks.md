@@ -22,19 +22,19 @@ Workspace rules that apply to every task:
     - In `next.config.ts`, set `output: 'export'` and remove `cacheComponents`, `partialPrefetching` and `experimental.agentFeedback`.
     - _Requirements: 8.18, 10.1_
 
-  - [ ] 1.2 Add shared types and the Vitest config
+  - [x] 1.2 Add shared types and the Vitest config
     - Create `lib/types.ts` with `Weather`, `Unit`, `Urgency`, `RequestStatus`, `Site`, `DailyLog`, `MaterialRequest` and `AppData`, as in the design's Data Models. Export `LogDate` from `lib/date.ts` later; use `string` alias here only if needed to avoid a cycle.
     - Create `vitest.config.ts` with `environment: 'node'`, a path alias matching `tsconfig.json`, and a test include pattern for `tests/**/*.test.ts(x)`.
     - If TSX tests need an extra package, stop and ask the user. Do not install it.
     - _Requirements: 11.5, 11.7_
 
-  - [ ] 1.3 Write shared test helpers
+  - [x] 1.3 Write shared test helpers
     - Create `tests/helpers/memoryLocalStorage.ts`: an object with `getItem`, `setItem`, `removeItem`, and a switch to make `setItem` throw (quota and disabled cases).
     - Create `tests/helpers/memoryIndexedDb.ts`: stand-ins limited to the four photo store methods, with a switch to make writes fail and a way to simulate "unavailable".
     - Create `tests/helpers/arbitraries.ts`: fast-check arbitraries for real calendar dates, invalid date strings, whitespace-only strings, Sites, Daily_Logs (up to 6 photo ids, unique per site and date), Material_Requests (quantity as integer cents divided by 100), and `AppData`.
     - _Requirements: 11.5, 11.6_
 
-- [ ] 2. Implement Date_Utils (`lib/date.ts`)
+- [x] 2. Implement Date_Utils (`lib/date.ts`)
   - [ ] 2.1 Implement the date module
     - Write `todayLocal(clock)`, `isValidLogDate`, `parseLogDate`, `formatLogDate`, `compareLogDates` and `shiftLogDate`.
     - Use the integer triple `{ year, month, day }` only. Never use UTC conversion.
@@ -49,7 +49,7 @@ Workspace rules that apply to every task:
     - **Property 13: Log_Date formatting round-trips**
     - **Validates: Requirements 2.13**
 
-  - [ ]* 2.4 Write unit tests for Date_Utils
+  - [x]* 2.4 Write unit tests for Date_Utils
     - Cover leap days, month ends, `shiftLogDate` across month and year borders, and `todayLocal` with an injected clock near midnight.
     - _Requirements: 2.1, 2.11, 9.3, 11.5_
 

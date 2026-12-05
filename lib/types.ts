@@ -1,9 +1,7 @@
 // Shared data types. Pure types only: no imports, no runtime code.
 
-// YYYY-MM-DD text in the user's local calendar. Defined here as a plain alias
-// so this file does not import lib/date.ts (which does not exist yet and
-// would risk an import cycle). lib/date.ts may re-export the same alias.
-type LogDate = string;
+// lib/date.ts imports nothing, so there is no import cycle.
+import type { LogDate } from "./date";
 
 export type Weather = "sunny" | "cloudy" | "rain";
 export type Unit = "bags" | "pieces" | "tonnes" | "trips" | "litres";
