@@ -375,8 +375,8 @@ Workspace rules that apply to every task:
     - Render the editor with a failing field. Assert the error text sits next to the field and is linked by `aria-describedby`.
     - _Requirements: 2.5, 2.6, 10.11_
 
-- [ ] 18. Build the Photo_Manager
-  - [ ] 18.1 Implement `components/PhotoManager/`
+- [x] 18. Build the Photo_Manager
+  - [x] 18.1 Implement `components/PhotoManager/`
     - Add one camera control and one gallery control. Disable both at 6 photos and show the limit Notice.
     - Use `planPhotoAdds` and `resizeAndCompressImage`. Add in the order chosen. Skip unreadable files with a Notice that names the file. Show how many were not added. Report save failures in plain words.
     - Show a thumbnail per photo, read from the Photo_Store, and a remove action with confirmation.
@@ -384,11 +384,11 @@ Workspace rules that apply to every task:
     - If IndexedDB is not available, show a Notice and keep the text log usable.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 8.9_
 
-  - [ ] 18.2 Add the Photo_Manager to the Log_Editor
+  - [x] 18.2 Add the Photo_Manager to the Log_Editor
     - Replace the photo slot in `components/LogEditor/` with the Photo_Manager. A new log must be saved or given an id before photos can be linked to it.
     - _Requirements: 2.2, 3.7_
 
-  - [ ]* 18.3 Write an example test for the missing-photo placeholder
+  - [x]* 18.3 Write an example test for the missing-photo placeholder
     - This replaces the unused Property 36. It is an example test, not a property test.
     - Render the photo list once with `renderToStaticMarkup`. Give the log two photo ids: one in the in-memory Photo_Store stand-in and one absent. Assert "Photo missing" appears once, the present photo has a thumbnail, and nothing throws.
     - _Requirements: 8.9_

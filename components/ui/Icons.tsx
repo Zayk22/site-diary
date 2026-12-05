@@ -109,6 +109,26 @@ export function RainIcon() {
   );
 }
 
+/** Camera. */
+export function CameraIcon() {
+  return (
+    <Icon>
+      <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </Icon>
+  );
+}
+
+/** Picture frame with a cross: the photo is not there. */
+export function MissingPhotoIcon() {
+  return (
+    <Icon>
+      <path d="M3 4h18v16H3z" />
+      <path d="M8 9l8 8M16 9l-8 8" />
+    </Icon>
+  );
+}
+
 /** Minus sign. */
 export function MinusIcon() {
   return (

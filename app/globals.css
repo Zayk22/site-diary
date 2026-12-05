@@ -553,9 +553,33 @@ a {
     background: var(--paper);
   }
 
+  /* The bar uses the same grid as .page-has-preview: 32px side padding, columns
+     minmax(0, 680px) and 340px, 24px gap, centred. Its inner part sits in the first
+     column, so it has the working panel's left edge and width at every viewport
+     width. The bar itself is see-through and lets clicks pass; the ground fill and
+     the 3px top border move to the inner part. */
   .action-bar {
     left: var(--rail-width);
     bottom: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 340px;
+    column-gap: 24px;
+    justify-content: center;
+    padding: 0 32px;
+    border-top: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  .action-bar-inner {
+    grid-column: 1;
+    max-width: none;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 3px solid var(--ink);
+    background: var(--ground);
+    pointer-events: auto;
   }
 
   /* Two columns on Log and first-run: working column and a 340px preview. */
@@ -1068,22 +1092,80 @@ textarea.field-control {
   background-attachment: local;
 }
 
-/* Photos placeholder, replaced by the photo manager in the next task. */
-.photo-slot {
-  box-sizing: border-box;
+/* Photos: heading with a counter, a three-column grid, one Add photos button. */
+.photo-manager {
   margin: 0 0 var(--gap);
-  padding: 16px;
-  border: var(--border-width) dashed var(--ink);
+}
+
+.photo-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.photo-count {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 var(--gap);
+  padding: 0;
+  list-style: none;
+}
+
+.photo-cell {
+  min-width: 0;
+}
+
+/* Square tile. A photo fills it. Words and icons sit in the middle. */
+.photo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 4px;
+  overflow: hidden;
+  border: var(--border-width) solid var(--ink);
   border-radius: var(--radius);
-  background: var(--paper);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
 }
 
-.photo-slot h2 {
-  margin-bottom: 8px;
+.photo-tile-missing {
+  border-style: dashed;
+  background: var(--ground);
 }
 
-.photo-slot p {
-  margin: 0;
+.photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-remove {
+  margin-top: 8px;
+  padding: 8px 4px;
+}
+
+.photo-add-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .report-preview-note {

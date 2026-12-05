@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { PhotoManager } from '@/components/PhotoManager';
+import type { EnsureLogResult } from '@/components/PhotoManager';
+import { newId } from '@/components/PhotoManager/newId';
 import { useSiteDiary } from '@/components/SiteDiaryProvider';
-import type { OpField } from '@/components/SiteDiaryProvider';
+import type { OpField, SaveLogInput } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Notice } from '@/components/ui/Notice';
@@ -47,6 +50,9 @@ function valuesFromLog(log: DailyLog): FormValues {
 }
 
 type FieldErrors = Partial<Record<OpField, string>>;
+
+/** A log as saved, without its photo list. */
+type PhotoBase = Omit<SaveLogInput, 'photoIds'>;
 
 export function LogEditor(props: LogEditorProps) {
   const { data } = useSiteDiary();
@@ -122,6 +128,16 @@ function LogEditorForm({
     return true;
   }
 
+  /** Shows a failed save next to its field, or at the top of the form. */
+  function showSaveError(result: { error: string; field?: OpField }) {
+    if (result.field) {
+      setErrors({ [result.field]: result.error });
+      setFormError(null);
+    } else {
+      setFormError(result.error);
+    }
+  }
+
   function save() {
     const result = saveLog({
       siteId: site.id,
@@ -138,12 +154,66 @@ function LogEditorForm({
       onSaved?.();
       return;
     }
-    if (result.field) {
-      setErrors({ [result.field]: result.error });
-      setFormError(null);
-    } else {
-      setFormError(result.error);
+    showSaveError(result);
+  }
+
+  // ---- Photos ----
+  // The saved values a photo change writes back. Set by ensureLog, read by linkPhotos.
+  const photoBase = useRef<PhotoBase | null>(null);
+
+  /**
+   * Gives the Photo_Manager the id of the open log.
+   * A saved log is used as it is saved (form edits stay unsaved).
+   * A new log is saved first with the form values. If that fails, nothing is added.
+   */
+  function ensureLog(): EnsureLogResult {
+    if (existing) {
+      photoBase.current = {
+        id: existing.id,
+        siteId: site.id,
+        logDate: existing.logDate,
+        weather: existing.weather,
+        workersPresent: existing.workersPresent === null ? '' : String(existing.workersPresent),
+        workDone: existing.workDone,
+        problems: existing.problems,
+      };
+      return { ok: true, logId: existing.id };
     }
+
+    const id: string = newId();
+    const base: PhotoBase = {
+      id,
+      siteId: site.id,
+      logDate: date,
+      weather: values.weather,
+      workersPresent: values.workers,
+      workDone: values.workDone,
+      problems: values.problems,
+    };
+    const result = saveLog({ ...base, photoIds: [] });
+    if (!result.ok) {
+      setErrors({});
+      showSaveError(result);
+      return {
+        ok: false,
+        message:
+          result.field === 'workDone'
+            ? 'Write the work done above first. Then you can add photos.'
+            : 'Fix the errors above before adding photos.',
+      };
+    }
+    setErrors({});
+    setFormError(null);
+    photoBase.current = base;
+    return { ok: true, logId: id };
+  }
+
+  /** Saves the new list of photo ids on the log. Returns an error text, or null. */
+  function linkPhotos(logId: string, ids: string[]): string | null {
+    const base = photoBase.current;
+    if (!base || base.id !== logId) return 'The log could not be found.';
+    const result = saveLog({ ...base, photoIds: ids });
+    return result.ok ? null : result.error;
   }
 
   function removeLog() {
@@ -242,10 +312,7 @@ function LogEditorForm({
         onChange={(event) => edit('problems', event.target.value)}
       />
 
-      <section className="photo-slot" aria-labelledby="photo-slot-title">
-        <h2 id="photo-slot-title">Photos</h2>
-        <p>Photos are added in the next step.</p>
-      </section>
+      <PhotoManager photoIds={photoIds} ensureLog={ensureLog} onLink={linkPhotos} />
 
       {existing ? (
         <Button block onClick={() => setConfirmDelete(true)}>
