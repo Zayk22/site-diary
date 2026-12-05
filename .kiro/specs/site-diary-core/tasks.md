@@ -104,7 +104,7 @@ Workspace rules that apply to every task:
     - **Property 33: Search results are always a subset that doesn't grow**
     - **Validates: Requirements 7.9**
 
-- [ ] 5. Implement app data functions (`lib/appData.ts`)
+- [x] 5. Implement app data functions (`lib/appData.ts`)
   - [ ] 5.1 Implement site functions
     - Write `addSite`, `renameSite`, `deleteSite` and `setCurrentSite`.
     - `deleteSite` removes the Site, its logs and its requests. If it was the current site, it picks the remaining site whose name sorts first, or null.
