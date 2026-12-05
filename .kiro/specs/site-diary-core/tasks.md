@@ -365,8 +365,8 @@ Workspace rules that apply to every task:
     - Render the empty-state screen with `renderToStaticMarkup`. Assert the add-site message, the form and the Try it button are present.
     - _Requirements: 1.8_
 
-- [ ] 17. Build the Log_Editor screen
-  - [ ] 17.1 Implement `components/LogEditor/`
+- [x] 17. Build the Log_Editor screen
+  - [x] 17.1 Implement `components/LogEditor/`
     - Fields: Log_Date (default `todayLocal()`), Weather (three choices), workers present, work done, problems or delays, and a slot for photos.
     - Opening a date that already has a log opens that log for editing. Show field errors from the validators and the date-clash message. Add a delete action with confirmation.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.12, 2.14_

@@ -19,6 +19,12 @@ export function ReportPreviewPanel({ text }: ReportPreviewPanelProps) {
     <section className="report-preview" aria-label="Report preview">
       <h2 className="report-preview-title">Report preview</h2>
       <pre className="report-preview-text">{text ? text : BLANK_REPORT}</pre>
+      {text ? (
+        <p className="report-preview-note">
+          This is a preview. Empty parts show &quot;Not recorded&quot; here. The report you send
+          leaves them out.
+        </p>
+      ) : null}
     </section>
   );
 }

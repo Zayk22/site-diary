@@ -8,6 +8,7 @@ import { ReportPreviewPanel } from '@/components/ReportPreviewPanel';
 import { SideRail } from '@/components/SideRail';
 import { SiteDiaryProvider, useSiteDiary } from '@/components/SiteDiaryProvider';
 import { EmptyState } from '@/components/SampleLoader';
+import { LogEditor } from '@/components/LogEditor';
 import { SiteManager } from '@/components/SiteManager';
 import { TapeStrip } from '@/components/TapeStrip';
 import { Button } from '@/components/ui/Button';
@@ -22,10 +23,18 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-function ScreenContent({ screen }: { screen: ScreenId }) {
+function ScreenContent({
+  screen,
+  onSaved,
+  onPreviewChange,
+}: {
+  screen: ScreenId;
+  onSaved: () => void;
+  onPreviewChange: (text: string) => void;
+}) {
   switch (screen) {
     case 'log':
-      return <Placeholder title="Log" />;
+      return <LogEditor onSaved={onSaved} onPreviewChange={onPreviewChange} />;
     case 'history':
       return <Placeholder title="History" />;
     case 'materials':
@@ -72,6 +81,8 @@ function Messages() {
 function Shell() {
   const [screen, setScreen] = useState<ScreenId>('log');
   const [managingSites, setManagingSites] = useState(false);
+  // Report text for the preview column. The Log editor keeps it up to date while it is open.
+  const [previewText, setPreviewText] = useState('');
   const { data, addSite, loadSample } = useSiteDiary();
   const noSites = data.sites.length === 0;
   const current = data.sites.find((s) => s.id === data.currentSiteId) ?? null;
@@ -91,6 +102,11 @@ function Shell() {
 
   // The report preview shows on the Log screen and the first-run screen only.
   const showPreview = showEmpty || (!showManager && screen === 'log');
+  // The Log screen has a pinned "Save and see report" bar, which needs extra room below.
+  const hasActionBar = !showEmpty && !showManager && screen === 'log' && current !== null;
+  const pageClass = ['page', showPreview ? 'page-has-preview' : '', hasActionBar ? 'page-with-action' : '']
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <>
@@ -104,7 +120,7 @@ function Shell() {
       </div>
       <SideRail active={screen} noneActive={managingSites} onSelect={selectScreen} />
       <div className="app-body">
-        <div className={showPreview ? 'page page-has-preview' : 'page'}>
+        <div className={pageClass}>
           <div className="page-messages">
             <Messages />
           </div>
@@ -117,11 +133,15 @@ function Shell() {
               ) : showManager ? (
                 <SiteManager onDone={() => setManagingSites(false)} />
               ) : (
-                <ScreenContent screen={screen} />
+                <ScreenContent
+                  screen={screen}
+                  onSaved={() => setScreen('report')}
+                  onPreviewChange={setPreviewText}
+                />
               )}
             </main>
           </div>
-          {showPreview ? <ReportPreviewPanel /> : null}
+          {showPreview ? <ReportPreviewPanel text={previewText} /> : null}
         </div>
       </div>
       <BottomTabs active={screen} noneActive={managingSites} onSelect={selectScreen} />

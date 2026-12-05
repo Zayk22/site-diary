@@ -848,3 +848,247 @@ textarea.field-control {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Log screen widgets (task 17) ---------- */
+
+/* Extra room at the end of the log form. From 1100px the pinned bar sits at the very bottom
+   of the window, so the form needs its own space to stay clear of it. */
+@media (min-width: 1100px) {
+  .log-editor {
+    padding-bottom: 96px;
+  }
+}
+
+/* Date block: big day number, weekday and month beside it, 3px rule under it. */
+.date-block-wrap {
+  margin: 0 0 var(--gap);
+}
+
+.date-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.date-day {
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.date-weekday {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.date-month {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.date-change {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--control-min);
+  min-width: var(--control-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.date-picker {
+  margin-top: var(--gap);
+}
+
+/* Progress strip: four bars. Filled ink = has a value. Outlined = empty. */
+.progress-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 var(--gap);
+  padding: 0;
+  list-style: none;
+}
+
+.progress-bar {
+  display: block;
+  box-sizing: border-box;
+  height: 12px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.progress-bar-done {
+  background: var(--ink);
+}
+
+.progress-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Weather: three equal cells in one bordered box. */
+.weather-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.weather-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 8px 4px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.weather-cell + .weather-cell {
+  border-left: var(--border-width) solid var(--ink);
+}
+
+.weather-cell-chosen {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* The real radio is hidden, so the focus ring is drawn on the cell. */
+.weather-cell:focus-within {
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--tape);
+}
+
+.weather-cell-chosen:focus-within {
+  outline-offset: -7px;
+  outline-color: var(--white);
+  box-shadow: none;
+}
+
+/* Workers stepper: [ - ] number [ + ]. The two buttons are yellow, 72px wide. */
+.stepper {
+  display: flex;
+  align-items: stretch;
+}
+
+.stepper-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 72px;
+  min-height: var(--control-min);
+  padding: 0;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--tape);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.stepper-input {
+  flex: 1 1 40px;
+  box-sizing: border-box;
+  min-width: 40px;
+  min-height: var(--control-min);
+  padding: 0 4px;
+  border: var(--border-width) solid var(--ink);
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.stepper-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.stepper-input[aria-invalid="true"] {
+  border-top-width: 5px;
+  border-bottom-width: 5px;
+}
+
+/* Work done: white, with faint ruled lines every 30px. This is the one place a hard-edged
+   line pattern is allowed: it draws paper lines, not a colour blend. */
+.ruled-field textarea.field-control {
+  min-height: 126px;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 30px;
+  background-color: var(--white);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    #d3d2cc 29px,
+    #d3d2cc 30px
+  );
+  background-attachment: local;
+}
+
+/* Photos placeholder, replaced by the photo manager in the next task. */
+.photo-slot {
+  box-sizing: border-box;
+  margin: 0 0 var(--gap);
+  padding: 16px;
+  border: var(--border-width) dashed var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.photo-slot h2 {
+  margin-bottom: 8px;
+}
+
+.photo-slot p {
+  margin: 0;
+}
+
+.report-preview-note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
