@@ -308,24 +308,24 @@ Workspace rules that apply to every task:
     - Check three logs, two requests with different statuses, no photos, the sample site becomes current, and sample data deletes like any other site.
     - _Requirements: 9.1, 9.6, 9.7, 9.8_
 
-- [ ] 12. Check module boundaries
-  - [-]* 12.1 Write a boundary test
+- [x] 12. Check module boundaries
+  - [x]* 12.1 Write a boundary test
     - Read the pure modules with `node:fs` and fail if any import from `app/`, `components/` or `react`, or use `window`, `document`, `localStorage` or `indexedDB`. Cover `lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/sorting.ts`, `lib/exportFile.ts`, `lib/appData.ts`, `lib/validation.ts`, `lib/sample.ts` and the pure half of `lib/photo.ts`. Check the two storage modules import nothing from the interface layer.
     - Fail if `package.json` lists a dependency not present at the start of this plan.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.7_
 
-- [ ] 13. Checkpoint - Ensure all tests pass
+- [x] 13. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
   - Run the tests (with approval), report the results, and stop.
 
-- [ ] 14. Build the interface foundation
-  - [ ] 14.1 Set up the global styles and root layout
+- [x] 14. Build the interface foundation
+  - [x] 14.1 Set up the global styles and root layout
     - Read the Next.js layout and CSS guides in `node_modules/next/dist/docs/` first.
     - In `app/globals.css`, set a high-contrast palette (7:1 body text, 4.5:1 large text and control borders), a visible focus outline, and `prefers-reduced-motion: reduce` rules that remove transitions and animations.
     - In `app/layout.tsx`, set `<html lang="en">`, the viewport for 360px phones, and the page title. Remove the starter content and unused starter images from `public/` only if the user agrees.
     - _Requirements: 10.1, 10.3, 10.4, 10.7_
 
-  - [ ] 14.2 Build the shared UI primitives
+  - [x] 14.2 Build the shared UI primitives
     - In `components/ui/`, create `Button`, `TextField`, `Select`, `Notice` and `ConfirmDialog`.
     - Every control is at least 56px high; buttons and checkboxes are at least 56px wide. Every input has a visible label linked to it. Field errors sit next to the field and link with `aria-describedby`. `Notice` uses `role="status"` and `aria-live="polite"`. Weather, Status and Urgency show as text, never colour alone.
     - All components start with `'use client'`.
