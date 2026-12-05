@@ -16,7 +16,7 @@ Workspace rules that apply to every task:
 
 ## Tasks
 
-- [ ] 1. Set up configuration, shared types and test helpers
+- [x] 1. Set up configuration, shared types and test helpers
   - [ ] 1.1 Configure Next.js for a static, client-only app
     - Read `node_modules/next/dist/docs/01-app/02-guides/static-exports.md` first.
     - In `next.config.ts`, set `output: 'export'` and remove `cacheComponents`, `partialPrefetching` and `experimental.agentFeedback`.

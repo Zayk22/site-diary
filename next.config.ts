@@ -1,12 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static, client-only app: `next build` writes plain files to `out/`.
+  output: "export",
   turbopack: {
     rules: {
       "*.css": {
