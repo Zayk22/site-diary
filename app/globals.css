@@ -1174,3 +1174,134 @@ textarea.field-control {
   line-height: 1.4;
   color: var(--muted);
 }
+
+/* ---------- Materials screen (task 19) ---------- */
+
+.material-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.material-heading h2 {
+  min-width: 0;
+}
+
+.material-count {
+  flex: none;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material ticket: paper card, 3px border. A delivered ticket has a dashed border. */
+.ticket {
+  box-sizing: border-box;
+  margin: 0 0 var(--gap);
+  padding: 16px;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.ticket-delivered {
+  border-style: dashed;
+}
+
+.ticket-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ticket-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.ticket-delivered .ticket-name {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.ticket-qty {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 45%;
+  text-align: right;
+}
+
+.ticket-qty-number {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ticket-qty-unit {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Three steps. The current step is ink with white text, the others are outlined. */
+.status-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-step {
+  box-sizing: border-box;
+  padding: 8px 2px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.status-step-current {
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.ticket-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Room at the end of the list. From 1100px the pinned bar sits at the very bottom of the window. */
+@media (min-width: 1100px) {
+  .material-manager {
+    padding-bottom: 96px;
+  }
+
+  /* No preview column on this screen: the bar is as wide as the working panel (1060px area). */
+  .action-bar-wide {
+    grid-template-columns: minmax(0, 1060px);
+  }
+}

@@ -9,6 +9,7 @@ import { SideRail } from '@/components/SideRail';
 import { SiteDiaryProvider, useSiteDiary } from '@/components/SiteDiaryProvider';
 import { EmptyState } from '@/components/SampleLoader';
 import { LogEditor } from '@/components/LogEditor';
+import { MaterialManager } from '@/components/MaterialManager';
 import { SiteManager } from '@/components/SiteManager';
 import { TapeStrip } from '@/components/TapeStrip';
 import { Button } from '@/components/ui/Button';
@@ -38,7 +39,7 @@ function ScreenContent({
     case 'history':
       return <Placeholder title="History" />;
     case 'materials':
-      return <Placeholder title="Materials" />;
+      return <MaterialManager />;
     case 'report':
       return <Placeholder title="Report" />;
     case 'data':
@@ -102,8 +103,9 @@ function Shell() {
 
   // The report preview shows on the Log screen and the first-run screen only.
   const showPreview = showEmpty || (!showManager && screen === 'log');
-  // The Log screen has a pinned "Save and see report" bar, which needs extra room below.
-  const hasActionBar = !showEmpty && !showManager && screen === 'log' && current !== null;
+  // The Log and Materials screens have a pinned action bar, which needs extra room below.
+  const hasActionBar =
+    !showEmpty && !showManager && (screen === 'log' || screen === 'materials') && current !== null;
   const pageClass = ['page', showPreview ? 'page-has-preview' : '', hasActionBar ? 'page-with-action' : '']
     .filter(Boolean)
     .join(' ');

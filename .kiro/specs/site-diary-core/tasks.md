@@ -393,8 +393,8 @@ Workspace rules that apply to every task:
     - Render the photo list once with `renderToStaticMarkup`. Give the log two photo ids: one in the in-memory Photo_Store stand-in and one absent. Assert "Photo missing" appears once, the present photo has a thumbnail, and nothing throws.
     - _Requirements: 8.9_
 
-- [ ] 19. Build the Material_Manager screen
-  - [ ] 19.1 Implement `components/MaterialManager/`
+- [x] 19. Build the Material_Manager screen
+  - [x] 19.1 Implement `components/MaterialManager/`
     - Add form: item name, quantity, Unit (five choices), Urgency (three choices). Status control with three choices. Edit and delete (with confirmation).
     - Show the list from `sortMaterialRequests`. Show errors next to fields.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11_
