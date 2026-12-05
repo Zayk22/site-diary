@@ -48,6 +48,18 @@
         "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
         "timestamp": 1796462238813
       }
+    ],
+    "4. Implement sorting and search (`lib/sorting.ts`)": [
+      {
+        "executionId": "334db752-ed2e-49b8-8636-61e2f9b7d347",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796462719551
+      },
+      {
+        "executionId": "334db752-ed2e-49b8-8636-61e2f9b7d347",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796462761329
+      }
     ]
   }
 }

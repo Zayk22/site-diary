@@ -83,7 +83,7 @@ Workspace rules that apply to every task:
     - Check each message in `MESSAGES` is returned for its failure, and that accepted values are returned cleaned.
     - _Requirements: 1.3, 2.5, 2.6, 4.6, 4.7_
 
-- [ ] 4. Implement sorting and search (`lib/sorting.ts`)
+- [x] 4. Implement sorting and search (`lib/sorting.ts`)
   - [ ] 4.1 Implement the sorting module
     - Write `sortMaterialRequests` (open before delivered; within each group today, this week, later), `sortDailyLogsNewestFirst` and `filterLogsByDateSearch` (substring match; empty text returns all).
     - _Requirements: 4.11, 5.8, 7.1, 7.3, 7.4_
