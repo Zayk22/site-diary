@@ -289,7 +289,7 @@ Workspace rules that apply to every task:
     - Cover a failing write (reason returned), a missing photo (`undefined`), and IndexedDB unavailable.
     - _Requirements: 3.11, 3.12, 8.8, 11.5_
 
-- [ ] 11. Implement sample data (`lib/sample.ts`)
+- [x] 11. Implement sample data (`lib/sample.ts`)
   - [ ] 11.1 Implement the sample builder and loader
     - Write `SAMPLE_SITE_NAME`, `buildSampleData(today)` and `addSampleData(data, today)`.
     - Sample has one Site "Demo Estate, Block C", three logs on today and the two days before (via `shiftLogDate`), at least two requests with different statuses, no photos, and made-up names only.

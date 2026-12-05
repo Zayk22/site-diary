@@ -132,6 +132,18 @@
         "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
         "timestamp": 1796467039617
       }
+    ],
+    "11. Implement sample data (`lib/sample.ts`)": [
+      {
+        "executionId": "7d804a2a-9bbf-430a-85bc-152efcbb98b9",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796467439393
+      },
+      {
+        "executionId": "7d804a2a-9bbf-430a-85bc-152efcbb98b9",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796467491728
+      }
     ]
   }
 }
