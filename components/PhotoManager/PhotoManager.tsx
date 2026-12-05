@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useSiteDiary } from '@/components/SiteDiaryProvider';
+import { STARTUP_MESSAGES } from '@/components/startupMessages';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { CameraIcon } from '@/components/ui/Icons';
@@ -128,8 +129,12 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
           result = { ok: false, reason: PHOTO_MESSAGES.failed };
         }
         if (!result.ok) {
-          if (result.reason === PHOTO_MESSAGES.unavailable) setStoreBroken(true);
-          out.push({ variant: 'error', text: `A photo was not saved. ${result.reason}` });
+          if (result.reason === PHOTO_MESSAGES.unavailable) {
+            // The "cannot be saved on this device" Notice above says this. No second line.
+            setStoreBroken(true);
+          } else {
+            out.push({ variant: 'error', text: `A photo was not saved. ${result.reason}` });
+          }
           break; // The photos saved so far stay.
         }
 
@@ -215,7 +220,10 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
         </span>
       </h2>
 
-      {unavailable ? (
+      {/* No photo storage at start-up: the top of the page already says so (the shell
+          Notice), so only a short reason sits by the button. The Notice below is only for
+          storage that stopped working while the app was open. */}
+      {storeBroken && indexedDbAvailable ? (
         <Notice variant="error">
           Photos cannot be saved on this device. You can still write your log.
         </Notice>
@@ -241,6 +249,9 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
         tabIndex={-1}
         onChange={onPick}
       />
+      {!indexedDbAvailable ? (
+        <p className="photo-reason">{STARTUP_MESSAGES.photoButtonReason}</p>
+      ) : null}
       <Button
         block
         variant="primary"

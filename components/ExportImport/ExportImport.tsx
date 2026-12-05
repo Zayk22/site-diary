@@ -128,10 +128,9 @@ export function ExportImport() {
         `Restored ${describe(restored)}. Photos were not restored. Earlier photos may show "Photo missing".`,
       );
     } else {
-      notify(
-        'error',
-        `The backup was loaded, but it could not be saved on this device. ${result.error} It is only kept until you close this page.`,
-      );
+      // The shell's "not saved" Notice already says this and gives the reason.
+      // No second message here. Scroll up so the person sees it.
+      scrollToTop();
     }
   }
 

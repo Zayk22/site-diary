@@ -767,6 +767,18 @@ textarea.field-control {
   content: " ";
 }
 
+/* A short extra line inside a Notice, for example the reason a save failed. */
+.notice-extra {
+  display: block;
+  margin-top: 8px;
+}
+
+/* A short reason next to a disabled control. */
+.photo-reason {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
 /* A field error uses the same box, next to its field. */
 .field-error {
   margin: 8px 0 0;

@@ -440,7 +440,7 @@ Workspace rules that apply to every task:
     - Render with `renderToStaticMarkup`. Assert the "Photos are not included" sentence is present.
     - _Requirements: 8.11_
 
-- [ ] 23. Add start-up and save-failure Notices
+- [x] 23. Add start-up and save-failure Notices
   - Update `components/SiteDiaryProvider.tsx` and the shell to show a Notice when stored data is corrupt ("saved data could not be read and the app started empty"), when IndexedDB cannot be opened ("Photos are not available"), and when a text save fails ("data was not saved") with a button that goes to the export screen.
   - Add a test with the in-memory stand-ins that checks each Notice text.
   - _Requirements: 8.6, 8.7, 8.8, 10.12_
