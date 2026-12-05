@@ -1571,3 +1571,41 @@ textarea.field-control {
 .history-fact svg {
   flex: none;
 }
+
+/* ---------- Data screen (task 22) ---------- */
+
+.data-screen {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.data-screen .card h2 {
+  margin-top: 0;
+}
+
+/* The photos sentence is the one to find first, so it is set in bold. */
+.data-photos-line {
+  font-weight: 800;
+}
+
+.data-last-line {
+  margin-bottom: 0;
+}
+
+.data-file-input {
+  display: none;
+}
+
+.data-fallback {
+  margin-top: var(--gap);
+}
+
+.data-fallback-text {
+  min-height: 200px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+.data-wrap {
+  overflow-wrap: anywhere;
+}

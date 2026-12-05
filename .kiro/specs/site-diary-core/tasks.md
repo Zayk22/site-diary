@@ -429,8 +429,8 @@ Workspace rules that apply to every task:
     - Render with `renderToStaticMarkup`. Assert the no-logs and no-match messages and their buttons.
     - _Requirements: 7.5, 7.6_
 
-- [ ] 22. Build the export and import screen
-  - [ ] 22.1 Implement `components/ExportImport/`
+- [x] 22. Build the export and import screen
+  - [x] 22.1 Implement `components/ExportImport/`
     - Export: create the JSON from `exportAppData` and offer it as a download. State in words that Photos are not included.
     - Import: read the chosen file, check it with `importAppData` before changing anything, and show the reason if it is invalid. For a valid file, show a confirmation that current text data will be replaced. After import, show a Notice that Photos were not imported and logs may show "Photo missing".
     - Make no network call.

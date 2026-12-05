@@ -8,6 +8,7 @@ import { ReportPreviewPanel } from '@/components/ReportPreviewPanel';
 import { SideRail } from '@/components/SideRail';
 import { SiteDiaryProvider, useSiteDiary } from '@/components/SiteDiaryProvider';
 import { EmptyState } from '@/components/SampleLoader';
+import { ExportImport } from '@/components/ExportImport';
 import { HistoryView } from '@/components/HistoryView';
 import { LogEditor } from '@/components/LogEditor';
 import { MaterialManager } from '@/components/MaterialManager';
@@ -16,15 +17,6 @@ import { SiteManager } from '@/components/SiteManager';
 import { TapeStrip } from '@/components/TapeStrip';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-
-function Placeholder({ title }: { title: string }) {
-  return (
-    <section aria-labelledby="screen-title">
-      <h1 id="screen-title">{title}</h1>
-      <p>Coming soon.</p>
-    </section>
-  );
-}
 
 /** The log the Report screen was opened for. Cleared when the user picks a tab. */
 interface ReportTarget {
@@ -74,7 +66,7 @@ function ScreenContent({
         />
       );
     case 'data':
-      return <Placeholder title="Data" />;
+      return <ExportImport />;
   }
 }
 
@@ -130,7 +122,8 @@ function Shell() {
 
   // The site manager works with or without sites, so "Change site" is never a dead button.
   const showManager = managingSites;
-  const showEmpty = noSites && !managingSites;
+  // The Data screen stays open with no sites, so a backup can be restored on a new device.
+  const showEmpty = noSites && !managingSites && screen !== 'data';
 
   // Shared by the bottom tabs and the side rail.
   const selectScreen = (id: ScreenId) => {

@@ -111,6 +111,12 @@ export interface SiteDiaryContextValue {
   deleteMaterialRequest: (requestId: string) => OpResult;
 
   loadSample: () => OpResult;
+
+  /**
+   * Replaces all text data with data that was already checked (for a restore).
+   * The data stays in memory even if saving fails; the error says why.
+   */
+  replaceAllData: (next: AppData) => OpResult;
 }
 
 const SiteDiaryContext = createContext<SiteDiaryContextValue | null>(null);
@@ -348,6 +354,20 @@ export function SiteDiaryProvider({ children }: { children: ReactNode }) {
         }
         commit(result.data);
         return OK;
+      },
+
+      // ---- Restore ----
+      replaceAllData(next) {
+        dataRef.current = next;
+        setData(next);
+        const saved = saveAppData(next);
+        if (saved.ok) {
+          setSaveError(null);
+          setCorrupted(false);
+          return OK;
+        }
+        setSaveError(saved.reason);
+        return fail(saved.reason);
       },
     };
   }, []);
