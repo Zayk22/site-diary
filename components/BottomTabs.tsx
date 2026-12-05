@@ -11,7 +11,8 @@ import {
 
 export type ScreenId = 'log' | 'history' | 'materials' | 'report' | 'data';
 
-const TABS: ReadonlyArray<{ id: ScreenId; label: string; icon: ReactNode }> = [
+/** The five destinations. Shared by the bottom tabs and the desktop side rail. */
+export const NAV_ITEMS: ReadonlyArray<{ id: ScreenId; label: string; icon: ReactNode }> = [
   { id: 'log', label: 'Log', icon: <LogIcon /> },
   { id: 'history', label: 'History', icon: <HistoryIcon /> },
   { id: 'materials', label: 'Materials', icon: <MaterialsIcon /> },
@@ -31,7 +32,7 @@ export function BottomTabs({ active, noneActive = false, onSelect }: BottomTabsP
   return (
     <nav aria-label="Main" className="tabs on-dark">
       <ul className="tabs-list">
-        {TABS.map((tab) => (
+        {NAV_ITEMS.map((tab) => (
           <li key={tab.id}>
             <button
               type="button"

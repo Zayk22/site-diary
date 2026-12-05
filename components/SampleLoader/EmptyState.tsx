@@ -19,7 +19,7 @@ export function EmptyState({ addSite, loadSample }: EmptyStateProps) {
       <p className="or-rule">or</p>
       <TryItButton onTryIt={() => void loadSample()} />
       <p className="small" style={{ marginTop: 16 }}>
-        Everything stays on this phone. No account, no signal needed after loading.
+        Everything stays on this device. No account, no signal needed after loading.
       </p>
     </section>
   );

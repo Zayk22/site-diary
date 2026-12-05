@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { AppHeader } from '@/components/AppHeader';
 import { BottomTabs } from '@/components/BottomTabs';
 import type { ScreenId } from '@/components/BottomTabs';
+import { ReportPreviewPanel } from '@/components/ReportPreviewPanel';
+import { SideRail } from '@/components/SideRail';
 import { SiteDiaryProvider, useSiteDiary } from '@/components/SiteDiaryProvider';
 import { EmptyState } from '@/components/SampleLoader';
 import { SiteManager } from '@/components/SiteManager';
@@ -81,34 +83,48 @@ function Shell() {
   const showManager = managingSites;
   const showEmpty = noSites && !managingSites;
 
+  // Shared by the bottom tabs and the side rail.
+  const selectScreen = (id: ScreenId) => {
+    setManagingSites(false);
+    setScreen(id);
+  };
+
+  // The report preview shows on the Log screen and the first-run screen only.
+  const showPreview = showEmpty || (!showManager && screen === 'log');
+
   return (
     <>
-      <AppHeader
-        siteName={siteName}
-        location={location}
-        onChangeSite={() => setManagingSites(true)}
-      />
-      <TapeStrip />
-      <div className="page">
-        <Messages />
-        <main>
-          {showEmpty ? (
-            <EmptyState addSite={addSite} loadSample={loadSample} />
-          ) : showManager ? (
-            <SiteManager onDone={() => setManagingSites(false)} />
-          ) : (
-            <ScreenContent screen={screen} />
-          )}
-        </main>
+      <div className="app-chrome">
+        <AppHeader
+          siteName={siteName}
+          location={location}
+          onChangeSite={() => setManagingSites(true)}
+        />
+        <TapeStrip />
       </div>
-      <BottomTabs
-        active={screen}
-        noneActive={managingSites}
-        onSelect={(id) => {
-          setManagingSites(false);
-          setScreen(id);
-        }}
-      />
+      <SideRail active={screen} noneActive={managingSites} onSelect={selectScreen} />
+      <div className="app-body">
+        <div className={showPreview ? 'page page-has-preview' : 'page'}>
+          <div className="page-messages">
+            <Messages />
+          </div>
+          <div className="work-panel">
+            <main>
+              {showEmpty ? (
+                <div className="first-run-card">
+                  <EmptyState addSite={addSite} loadSample={loadSample} />
+                </div>
+              ) : showManager ? (
+                <SiteManager onDone={() => setManagingSites(false)} />
+              ) : (
+                <ScreenContent screen={screen} />
+              )}
+            </main>
+          </div>
+          {showPreview ? <ReportPreviewPanel /> : null}
+        </div>
+      </div>
+      <BottomTabs active={screen} noneActive={managingSites} onSelect={selectScreen} />
     </>
   );
 }

@@ -21,6 +21,15 @@
     ink   #141414 on backdrop #D8D7D1 = 12.8 : 1  (body text needs 7:1)
     muted #3A3A36 on backdrop #D8D7D1 =  7.9 : 1  (body text needs 7:1)
   Text on the desktop panel sits on paper, so the paper ratios above apply there.
+  The backdrop is used from 768px up to 1099px only; there the panel is on main.
+  From 1100px the page sits on plain ground (ground ratios above), and the text
+  sits on the paper .work-panel and the paper report preview, so the paper ratios
+  above apply to all text there.
+  Side rail (1100px and wider), on ink #141414 (luminance 0.0070):
+    white #FFFFFF on ink = 18.4 : 1  (rail item text)
+    ink   #141414 on tape = 11.8 : 1  (active rail item)
+    rail note #BDBDB6 (luminance 0.506) on ink = (0.506 + 0.05) / (0.0070 + 0.05)
+      = 9.7 : 1  (14px text needs 4.5:1)
   Yellow is only a fill behind ink text, or text/bar on the black header and boxes.
   It is never text on a light background.
 */
@@ -334,6 +343,273 @@ a {
 
   .tabs-list {
     padding: 0 16px;
+  }
+}
+
+/* Wide-screen parts are off below 1100px. display: none also hides them from screen readers. */
+.rail,
+.report-preview,
+.tape-strip .tape-svg-short {
+  display: none;
+}
+
+/* ---------- Wide desktop (1100px and wider) ----------
+  Alignment rules:
+  - Chrome (black header 72px + tape strip 12px + 3px border = 87px) is sticky at the
+    top, so --chrome-height is always 87px.
+  - Rail: fixed, 224px wide, from 87px down to the bottom of the viewport.
+  - Header left: "Site Diary" sits in the 224px rail column with 16px left padding,
+    the same as the rail items' 16px left padding.
+  - Header right: the site name and "Change site" end on the main content's right
+    edge. Content is centred in the area right of the rail, 32px padding, up to
+    1060px wide, so right padding = max(32px, 50% - 642px) of the header width.
+  - Tape strip: 12px of yellow with ticks inside, clipped, plus its own 3px border.
+  - Working panel (.work-panel): 680px outer width (border and padding included),
+    32px padding. Preview: 340px. Gap: 24px. Block is 1044px, centred. These exact
+    widths need a viewport of 1332px or more; below that the working column
+    shrinks and the preview stays 340px.
+  - Preview column: sticks 32px below the sticky chrome (top: 119px). */
+@media (min-width: 1100px) {
+  :root {
+    --chrome-height: 87px;
+    --rail-width: 224px;
+    --shell-max: 1124px;
+  }
+
+  html,
+  body {
+    background: var(--ground);
+  }
+
+  .app-chrome {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .app-header {
+    box-sizing: border-box;
+    height: 72px;
+  }
+
+  .app-header-inner {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0 max(32px, calc(50% - 642px)) 0 0;
+  }
+
+  .app-header-top {
+    display: contents;
+  }
+
+  .app-brand {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-left: 16px;
+  }
+
+  .app-site-name,
+  .app-site-location {
+    grid-column: 2;
+    padding-right: 16px;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-site-name {
+    grid-row: 1;
+  }
+
+  .app-site-location {
+    grid-row: 2;
+  }
+
+  .header-btn {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  /* One band: 12px of yellow (ticks drawn inside it) plus its own 3px bottom border.
+     The selectors below are as specific as ".tape-strip svg", so they win over it. */
+  .tape-strip {
+    height: 12px;
+    overflow: hidden;
+  }
+
+  .tape-strip .tape-svg-tall {
+    display: none;
+  }
+
+  .tape-strip .tape-svg-short {
+    display: block;
+    width: 100%;
+    height: 12px;
+  }
+
+  /* Tabs off, rail on. */
+  .tabs {
+    display: none;
+  }
+
+  .rail {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--chrome-height);
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    width: var(--rail-width);
+    padding-bottom: 24px;
+    overflow-y: auto;
+    background: var(--ink);
+  }
+
+  .rail-list {
+    margin: 0;
+    padding: 16px 0 0;
+    list-style: none;
+  }
+
+  .rail-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--white);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .rail-item[aria-current="page"] {
+    background: var(--tape);
+    color: var(--ink);
+  }
+
+  .rail-item:focus-visible {
+    outline: 4px solid var(--white);
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+
+  .rail-item[aria-current="page"]:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .rail-note {
+    margin: auto 0 0;
+    padding: 16px;
+    color: #bdbdb6;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  /* Main area: right of the rail, 32px of space above the content. */
+  .app-body {
+    margin-left: var(--rail-width);
+  }
+
+  .page {
+    padding: 32px;
+  }
+
+  .page-with-action {
+    padding-bottom: 32px;
+  }
+
+  /* The 768px panel on main is switched off here. The one panel is .work-panel. */
+  .page > main {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* The one paper panel. Outer width is set by the grid column (border-box, so the
+     680px includes the 3px border and the 32px padding). Other screens: full width
+     of the 1060px content area. */
+  .work-panel {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 32px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  .action-bar {
+    left: var(--rail-width);
+    bottom: 0;
+  }
+
+  /* Two columns on Log and first-run: working column and a 340px preview. */
+  .page-has-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) 340px;
+    column-gap: 24px;
+    justify-content: center;
+    align-items: start;
+  }
+
+  .page-has-preview > .page-messages {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .page-has-preview > .work-panel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .first-run-card {
+    max-width: 560px;
+  }
+
+  .report-preview {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: calc(var(--chrome-height) + 32px);
+    box-sizing: border-box;
+    padding: 24px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .report-preview-title {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .report-preview-text {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
 
