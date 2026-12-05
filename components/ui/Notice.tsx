@@ -10,25 +10,21 @@ export type NoticeProps = {
   className?: string;
 };
 
-/** A short word before the message, so the kind is never shown by colour alone. */
-const TITLE: Record<NoticeVariant, string | null> = {
-  info: null,
+/** A word that starts every notice, so the kind is never shown by colour alone. */
+const TITLE: Record<NoticeVariant, string> = {
+  info: 'Note.',
   success: 'Done.',
   warning: 'Warning.',
   error: 'Problem.',
 };
 
-/** The one place that renders a Notice. Screen readers hear it (Requirement 10.8). */
+/** The one place that renders a Notice: black box, white text, yellow bar on the left. */
 export function Notice({ variant = 'info', children, className }: NoticeProps) {
-  const isAlert = variant === 'warning' || variant === 'error';
-  const title = TITLE[variant];
-  const classes = ['notice', isAlert ? 'alert-box' : '', className ?? '']
-    .filter(Boolean)
-    .join(' ');
+  const classes = ['notice', className ?? ''].filter(Boolean).join(' ');
 
   return (
     <div role="status" aria-live="polite" className={classes}>
-      {title ? <span className="notice-title">{title}</span> : null}
+      <span className="notice-title">{TITLE[variant]}</span>
       {children}
     </div>
   );

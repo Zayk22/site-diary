@@ -336,27 +336,27 @@ Workspace rules that apply to every task:
     - If the node environment cannot read TSX without an extra package, stop and ask the user.
     - _Requirements: 10.2, 10.6, 10.8, 10.11_
 
-- [ ] 15. Build the data provider and app shell
-  - [ ] 15.1 Implement `components/SiteDiaryProvider.tsx`
+- [x] 15. Build the data provider and app shell
+  - [x] 15.1 Implement `components/SiteDiaryProvider.tsx`
     - Load `AppData` once on mount with `loadAppData`. Expose operations that run the validators, apply the matching `lib/appData.ts` function, then call `saveAppData`.
     - Before `deleteSite` or `deleteLog`, read the affected `photoIds` and call `deletePhoto` for each.
     - Expose the latest Notice, the corrupted flag, the IndexedDB availability flag and the last save failure.
     - Keep business rules out of the provider.
     - _Requirements: 1.1, 1.2, 1.5, 1.6, 2.8, 2.14, 4.1, 4.8, 4.9, 4.10, 8.1_
 
-  - [ ] 15.2 Implement the app shell and navigation
+  - [x] 15.2 Implement the app shell and navigation
     - Make `app/page.tsx` render a client `SiteDiaryApp` that mounts the provider and shows one screen at a time from local state.
     - Add a bottom or top nav with Log, History, Materials, Report and Data entries, each at least 56px high. Use placeholder content for each screen. Task 24 replaces the placeholders.
     - Show the Current_Site name and a way to change it.
     - _Requirements: 1.6, 10.1, 10.2, 10.5_
 
-- [ ] 16. Build the Site_Manager and Sample_Loader screens
-  - [ ] 16.1 Implement `components/SiteManager/`
+- [x] 16. Build the Site_Manager and Sample_Loader screens
+  - [x] 16.1 Implement `components/SiteManager/`
     - Add, rename, delete and pick a Site. Deleting shows `ConfirmDialog` that names the Site and says its logs, photos and material requests will be deleted.
     - Show the name error next to the field.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7_
 
-  - [ ] 16.2 Implement `components/SampleLoader/` and the empty state
+  - [x] 16.2 Implement `components/SampleLoader/` and the empty state
     - While no Site exists, show a message asking the user to add a site, the add-site form and the Try it button.
     - Try it calls `addSampleData` with `todayLocal()`. If the sample exists, show a Notice and add nothing.
     - _Requirements: 1.8, 9.1, 9.4, 9.5, 9.6_

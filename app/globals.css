@@ -1,47 +1,62 @@
 @import "tailwindcss";
 
 /*
-  Palette. Fixed on purpose: the app is used outdoors in sunlight, so there is
-  no dark mode. Contrast ratios use the WCAG formula
-  (L1 + 0.05) / (L2 + 0.05) with sRGB relative luminance:
-    #141414 text on #E9E8E4 page  = 15.0 : 1  (body text needs 7:1)
-    #141414 text on #FFD60A yellow = 13.1 : 1  (body text needs 7:1)
-    #141414 text on #FFFFFF        = 18.4 : 1
-    #FFFFFF text on #000000 box    = 21.0 : 1  (warnings and errors)
-    #000000 border on #E9E8E4      = 17.1 : 1  (control borders need 4.5:1)
-    #4A4A4A disabled text on #D2D1CC = 5.8 : 1 (disabled needs 4.5:1)
-  Yellow is only ever a fill behind near-black text, or a bar on a black box.
-  It is never used as text on a light background.
+  Site notebook look. Rules from .kiro/steering/design-system.md:
+  flat, thick black borders, no shadows, no gradients, corners 2px at most.
+  The app is used outdoors in sunlight, so there is no dark mode.
+
+  Contrast ratios. WCAG formula (L1 + 0.05) / (L2 + 0.05), sRGB relative luminance.
+  Luminance: ink 0.0070, ground 0.7672, paper 0.9553, tape 0.6229, muted 0.0419,
+  white 1.0.
+    ink   #141414 on ground #E4E3DE = 14.3 : 1  (body text needs 7:1)
+    ink   #141414 on paper  #FBFAF6 = 17.6 : 1  (body text needs 7:1)
+    ink   #141414 on tape   #FFC72C = 11.8 : 1  (body text needs 7:1)
+    white #FFFFFF on ink    #141414 = 18.4 : 1  (body text needs 7:1)
+    muted #3A3A36 on ground #E4E3DE =  8.9 : 1  (body text needs 7:1)
+    muted #3A3A36 on paper  #FBFAF6 = 10.9 : 1  (body text needs 7:1)
+  Extra pairs used here:
+    tape  #FFC72C on ink    #141414 = 11.8 : 1  (header brand name, yellow bar on black)
+    muted #3A3A36 on white  #FFFFFF = 11.4 : 1  (input placeholder text)
+  Desktop backdrop (768px and wider only). Luminance of backdrop #D8D7D1 = 0.6781.
+    ink   #141414 on backdrop #D8D7D1 = 12.8 : 1  (body text needs 7:1)
+    muted #3A3A36 on backdrop #D8D7D1 =  7.9 : 1  (body text needs 7:1)
+  Text on the desktop panel sits on paper, so the paper ratios above apply there.
+  Yellow is only a fill behind ink text, or text/bar on the black header and boxes.
+  It is never text on a light background.
 */
 :root {
-  --paper: #e9e8e4;
-  --paper-raised: #ffffff;
   --ink: #141414;
-  --border: #000000;
-  --hivis: #ffd60a;
-  --alert-bg: #000000;
-  --alert-text: #ffffff;
-  --disabled-bg: #d2d1cc;
-  --disabled-text: #4a4a4a;
+  --ground: #e4e3de;
+  --paper: #fbfaf6;
+  --tape: #ffc72c;
+  --muted: #3a3a36;
+  --white: #ffffff;
+  --backdrop: #d8d7d1;
+
   --border-width: 3px;
-  --radius: 4px;
+  --radius: 2px;
   --control-min: 56px;
+  --tabs-height: 68px;
   --gap: 16px;
+  --column: 640px;
+  /* Outer width of the header, page and tab wrappers. They all use 16px side padding. */
+  --shell-max: var(--column);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-raised: var(--paper-raised);
   --color-ink: var(--ink);
-  --color-hivis: var(--hivis);
-  --color-alert: var(--alert-bg);
-  --color-alert-text: var(--alert-text);
+  --color-ground: var(--ground);
+  --color-paper: var(--paper);
+  --color-tape: var(--tape);
+  --color-muted: var(--muted);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Arial, sans-serif;
 }
 
 html {
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Arial, sans-serif;
@@ -52,31 +67,33 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
   font-size: 1rem;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: break-word;
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 700;
   text-transform: none;
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0 0 var(--gap);
 }
 
+/* Page title: 29px, 800. */
 h1 {
-  font-size: 1.75rem;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
-h2 {
-  font-size: 1.5rem;
-}
-
+/* Section title: 20px, 800. */
+h2,
 h3 {
-  font-size: 1.25rem;
+  font-size: 20px;
+  font-weight: 800;
 }
 
 p {
@@ -89,10 +106,235 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Visible focus on everything that can take keyboard focus. */
+/* Small labels never go below 14px. */
+.small {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/*
+  Visible focus: 4px ink outline with a 2px tape-yellow ring between the
+  element and the outline.
+*/
 :focus-visible {
   outline: 4px solid var(--ink);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--tape);
+}
+
+/* On black the ink outline would vanish, so the outline turns white. */
+.on-dark :focus-visible,
+.notice :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---------- App structure ---------- */
+
+.app-header {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.app-header-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 12px 16px 14px;
+}
+
+.app-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.app-brand {
+  color: var(--tape);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 8px 0 12px;
+  border: 2px solid var(--white);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-site-name {
+  margin: 0;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.app-site-location {
+  margin: 2px 0 0;
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* Tape-measure strip: the only decoration in the app. */
+.tape-strip {
+  box-sizing: content-box;
+  height: 20px;
+  background: var(--tape);
+  border-bottom: 3px solid var(--ink);
+}
+
+.tape-strip svg {
+  display: block;
+  width: 100%;
+  height: 20px;
+}
+
+/* Content column. Bottom padding clears the tab bar. */
+.page {
+  box-sizing: border-box;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 20px 16px calc(var(--tabs-height) + 3px + 32px);
+}
+
+/* A screen with a pinned action bar adds this class for more room. */
+.page-with-action {
+  padding-bottom: calc(var(--tabs-height) + 3px + 120px);
+}
+
+/* Pinned action bar, sits directly above the tabs. */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabs-height) + 3px);
+  border-top: 3px solid var(--ink);
+  background: var(--ground);
+}
+
+.action-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+/* ---------- Bottom tabs ---------- */
+
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--ink);
+  border-top: 3px solid var(--ink);
+}
+
+.tabs-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  box-sizing: border-box;
+  max-width: var(--shell-max);
+  height: var(--tabs-height);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs-list li {
+  display: flex;
+  min-width: 0;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-current="page"] {
+  background: var(--tape);
+  color: var(--ink);
+}
+
+/* Focus drawn inside the tab so neighbours and the screen edge never hide it. */
+.tab:focus-visible {
+  outline: 4px solid var(--white);
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+.tab[aria-current="page"]:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* ---------- Desktop (768px and wider) ----------
+  One shared rule for header, page and tabs: the wrapper is 672px wide with 16px
+  side padding, so the inner edge is exactly 640px wide. The header text, the
+  "Change site" button, the panel's outer edge and the tab group all sit on
+  that same 640px inner edge. The black bars and the tape strip stay full width. */
+@media (min-width: 768px) {
+  :root {
+    --shell-max: calc(var(--column) + 32px);
+  }
+
+  html,
+  body {
+    background: var(--backdrop);
+  }
+
+  .page {
+    padding-top: 24px;
+    padding-bottom: calc(var(--tabs-height) + 3px + 24px);
+  }
+
+  .page-with-action {
+    padding-bottom: calc(var(--tabs-height) + 3px + 120px);
+  }
+
+  .page > main {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 24px;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
+  .tabs-list {
+    padding: 0 16px;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -105,26 +347,26 @@ a {
   min-height: var(--control-min);
   min-width: var(--control-min);
   padding: 12px 20px;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--ink);
   border-radius: var(--radius);
-  background: var(--paper-raised);
+  background: var(--white);
   color: var(--ink);
   font: inherit;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 800;
   line-height: 1.25;
   text-align: center;
   cursor: pointer;
 }
 
 .btn-primary {
-  background: var(--hivis);
+  background: var(--tape);
   color: var(--ink);
 }
 
-.btn-danger {
-  background: var(--alert-bg);
-  color: var(--alert-text);
+.btn-dark {
+  background: var(--ink);
+  color: var(--white);
 }
 
 .btn-block {
@@ -132,14 +374,18 @@ a {
   width: 100%;
 }
 
-/* Disabled: dashed border and normal weight, so it is not colour alone. */
+/* Disabled: dashed border and the word "Not available" on the button. */
 .btn:disabled {
-  background: var(--disabled-bg);
-  color: var(--disabled-text);
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--muted);
   border-style: dashed;
-  border-color: var(--disabled-text);
-  font-weight: 400;
   cursor: not-allowed;
+}
+
+.btn-word {
+  font-size: 14px;
+  font-weight: 800;
 }
 
 /* ---------- Form fields ---------- */
@@ -152,13 +398,14 @@ a {
 .field-label {
   display: block;
   margin: 0 0 8px;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .field-hint {
   margin: 0 0 8px;
-  font-size: 1rem;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 .field-control {
@@ -167,13 +414,18 @@ a {
   width: 100%;
   min-height: var(--control-min);
   padding: 12px 14px;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--ink);
   border-radius: var(--radius);
-  background: var(--paper-raised);
+  background: var(--white);
   color: var(--ink);
   font: inherit;
-  font-size: 1.125rem;
+  font-size: 18px;
   line-height: 1.4;
+}
+
+.field-control::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 textarea.field-control {
@@ -182,10 +434,9 @@ textarea.field-control {
 }
 
 .field-control:disabled {
-  background: var(--disabled-bg);
-  color: var(--disabled-text);
+  background: var(--ground);
+  color: var(--muted);
   border-style: dashed;
-  border-color: var(--disabled-text);
   cursor: not-allowed;
 }
 
@@ -194,45 +445,93 @@ textarea.field-control {
   border-width: 5px;
 }
 
-/* ---------- Warnings and errors: black box, white text, yellow left bar ---------- */
-
-.alert-box {
-  box-sizing: border-box;
-  padding: 12px 16px;
-  border-left: 10px solid var(--hivis);
-  border-radius: var(--radius);
-  background: var(--alert-bg);
-  color: var(--alert-text);
-  font-size: 1.125rem;
-}
-
-.field-error {
-  margin: 8px 0 0;
-  font-weight: 700;
-}
-
-/* ---------- Notices ---------- */
+/* ---------- Notices: black box, white text, 8px yellow bar ---------- */
 
 .notice {
   box-sizing: border-box;
   margin: 0 0 var(--gap);
   padding: 12px 16px;
-  border: var(--border-width) solid var(--border);
+  border: 0;
+  border-left: 8px solid var(--tape);
   border-radius: var(--radius);
-  background: var(--paper-raised);
-  color: var(--ink);
-  font-size: 1.125rem;
-}
-
-.notice.alert-box {
-  border-width: 0 0 0 10px;
-  border-style: solid;
-  border-color: var(--hivis);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 18px;
 }
 
 .notice-title {
-  display: block;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.notice-title::after {
+  content: " ";
+}
+
+/* A field error uses the same box, next to its field. */
+.field-error {
+  margin: 8px 0 0;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  box-sizing: border-box;
+  margin: 0 0 var(--gap);
+  padding: 16px;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.card-sub {
+  margin: 2px 0 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+/* A tag always carries words. Yellow fill, ink text. */
+.tag {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--tape);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ---------- Rule with a word in it ---------- */
+
+.or-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.or-rule::before,
+.or-rule::after {
+  content: "";
+  flex: 1;
+  border-top: 3px solid var(--ink);
 }
 
 /* ---------- Confirm dialog ---------- */
@@ -245,33 +544,24 @@ textarea.field-control {
   overflow: auto;
   margin: auto;
   padding: 20px;
-  border: var(--border-width) solid var(--border);
+  border: var(--border-width) solid var(--ink);
   border-radius: var(--radius);
-  background: var(--paper-raised);
+  background: var(--paper);
   color: var(--ink);
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 0.75);
+  background: rgb(20 20 20 / 0.8);
 }
 
 .dialog-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--gap);
+  gap: 12px;
   margin-top: var(--gap);
 }
 
-/* ---------- Navigation (used by the app shell in task 15) ---------- */
-
-.nav-active {
-  background: var(--hivis);
-  color: var(--ink);
-  border-color: var(--border);
-  font-weight: 700;
-}
-
-/* ---------- Reduced motion ---------- */
+/* ---------- Reduced motion: no transitions at all ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -206,6 +206,83 @@
         "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
         "timestamp": 1796469460143
       }
+    ],
+    "15.1 Implement `components/SiteDiaryProvider.tsx`": [
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796469880288
+      },
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796469992527
+      }
+    ],
+    "15. Build the data provider and app shell": [
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796469991183
+      },
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796469993764
+      }
+    ],
+    "15.2 Implement the app shell and navigation": [
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796469993540
+      }
+    ],
+    "16.1 Implement `components/SiteManager/`": [
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796469997394
+      },
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796470066711
+      },
+      {
+        "executionId": "2de25c71-c248-4e5f-806e-7207c441a6b9",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796471264255
+      },
+      {
+        "executionId": "2de25c71-c248-4e5f-806e-7207c441a6b9",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796471476568
+      },
+      {
+        "executionId": "a14ba78a-bbb5-4ce7-a037-8e5ef7545bb5",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796475751095
+      },
+      {
+        "executionId": "a14ba78a-bbb5-4ce7-a037-8e5ef7545bb5",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796475811821
+      }
+    ],
+    "16.2 Implement `components/SampleLoader/` and the empty state": [
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796470065904
+      }
+    ],
+    "16. Build the Site_Manager and Sample_Loader screens": [
+      {
+        "executionId": "9630600a-9e0a-47ef-8f5d-b9339eb30983",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796470067042
+      }
     ]
   }
 }

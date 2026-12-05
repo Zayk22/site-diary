@@ -13,7 +13,7 @@ export type ConfirmDialogProps = {
   /** Names the action, for example "Delete site". */
   confirmLabel: string;
   cancelLabel?: string;
-  /** Use for deletes. Gives the confirm button the black danger style. */
+  /** Use for deletes. Gives the confirm button the black dark style. */
   danger?: boolean;
   onConfirm: () => void;
   /** Called for the Cancel button and the Escape key. */
@@ -72,7 +72,7 @@ export function ConfirmDialog({
         </Button>
         <Button
           block
-          variant={danger ? 'danger' : 'primary'}
+          variant={danger ? 'dark' : 'primary'}
           onClick={onConfirm}
         >
           {confirmLabel}

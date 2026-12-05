@@ -59,8 +59,9 @@ export function FieldShell({
       ) : null}
       {children}
       {error ? (
-        <p id={ids.error} className="alert-box field-error">
-          Problem: {error}
+        <p id={ids.error} className="notice field-error">
+          <span className="notice-title">Problem.</span>
+          {error}
         </p>
       ) : null}
     </div>
