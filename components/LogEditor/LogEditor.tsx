@@ -28,6 +28,8 @@ export interface LogEditorProps {
   onSaved?: (saved: { id: string; logDate: string }) => void;
   /** Called with the report preview text each time the form changes, and with '' when the editor closes. */
   onPreviewChange?: (text: string) => void;
+  /** The Log_Date to open first (YYYY-MM-DD). Today when not given or not a real date. */
+  initialDate?: string;
 }
 
 /** Form values as text, so a half-typed value is never lost. */
@@ -75,16 +77,20 @@ function LogEditorForm({
   site,
   onSaved,
   onPreviewChange,
+  initialDate,
 }: LogEditorProps & { site: Site }) {
   const { data, saveLog, changeLogDate, deleteLog } = useSiteDiary();
 
   const findLog = (date: string): DailyLog | undefined =>
     data.dailyLogs.find((l) => l.siteId === site.id && l.logDate === date);
 
-  const [date, setDate] = useState<string>(() => todayLocal());
+  const [date, setDate] = useState<string>(() =>
+    initialDate !== undefined && isValidLogDate(initialDate) ? initialDate : todayLocal(),
+  );
   const [values, setValues] = useState<FormValues>(() => {
-    const today = data.dailyLogs.find((l) => l.siteId === site.id && l.logDate === todayLocal());
-    return today ? valuesFromLog(today) : BLANK;
+    const first = initialDate !== undefined && isValidLogDate(initialDate) ? initialDate : todayLocal();
+    const opened = data.dailyLogs.find((l) => l.siteId === site.id && l.logDate === first);
+    return opened ? valuesFromLog(opened) : BLANK;
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);

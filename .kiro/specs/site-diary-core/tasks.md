@@ -419,8 +419,8 @@ Workspace rules that apply to every task:
     - Fake the `navigator` object. Cover clipboard success, clipboard blocked, share unsupported, share cancelled (no Notice), share failed (Notice and Copy), and a log with 0 photos (text only).
     - _Requirements: 6.1, 6.2, 6.5, 6.6, 6.7, 6.8, 6.9_
 
-- [ ] 21. Build the History_View screen
-  - [ ] 21.1 Implement `components/HistoryView/`
+- [x] 21. Build the History_View screen
+  - [x] 21.1 Implement `components/HistoryView/`
     - List the Current_Site's logs from `sortDailyLogsNewestFirst`, showing date, weather and workers. Add a search box using `filterLogsByDateSearch`.
     - No matches: show a Notice and a Clear search button. No logs yet: show a Notice and a Start today's log button. Selecting a log opens it in the Log_Editor.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_

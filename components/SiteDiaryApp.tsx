@@ -8,6 +8,7 @@ import { ReportPreviewPanel } from '@/components/ReportPreviewPanel';
 import { SideRail } from '@/components/SideRail';
 import { SiteDiaryProvider, useSiteDiary } from '@/components/SiteDiaryProvider';
 import { EmptyState } from '@/components/SampleLoader';
+import { HistoryView } from '@/components/HistoryView';
 import { LogEditor } from '@/components/LogEditor';
 import { MaterialManager } from '@/components/MaterialManager';
 import { ReportScreen } from '@/components/Report';
@@ -38,6 +39,8 @@ function ScreenContent({
   reportTarget,
   statusSlot,
   onGoToLog,
+  openLogDate,
+  onOpenLog,
 }: {
   screen: ScreenId;
   onSaved: (saved: ReportTarget) => void;
@@ -45,12 +48,20 @@ function ScreenContent({
   reportTarget: ReportTarget | null;
   statusSlot: HTMLElement | null;
   onGoToLog: () => void;
+  openLogDate: string | null;
+  onOpenLog: (logDate: string) => void;
 }) {
   switch (screen) {
     case 'log':
-      return <LogEditor onSaved={onSaved} onPreviewChange={onPreviewChange} />;
+      return (
+        <LogEditor
+          onSaved={onSaved}
+          onPreviewChange={onPreviewChange}
+          initialDate={openLogDate ?? undefined}
+        />
+      );
     case 'history':
-      return <Placeholder title="History" />;
+      return <HistoryView onOpenLog={onOpenLog} />;
     case 'materials':
       return <MaterialManager />;
     case 'report':
@@ -106,6 +117,8 @@ function Shell() {
   const [previewText, setPreviewText] = useState('');
   // The log just saved, so "Save and see report" lands on that log.
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
+  // The date History asked the Log editor to open. Null means today.
+  const [openLogDate, setOpenLogDate] = useState<string | null>(null);
   // Where the Report screen draws its status panel (the second column from 1100px).
   const [statusSlot, setStatusSlot] = useState<HTMLElement | null>(null);
   const { data, addSite, loadSample } = useSiteDiary();
@@ -123,7 +136,15 @@ function Shell() {
   const selectScreen = (id: ScreenId) => {
     setManagingSites(false);
     setReportTarget(null);
+    setOpenLogDate(null);
     setScreen(id);
+  };
+
+  // History opens a chosen log in the Log editor. The nav then shows Log.
+  const openLogFromHistory = (logDate: string) => {
+    setReportTarget(null);
+    setOpenLogDate(logDate);
+    setScreen('log');
   };
 
   // The report preview shows on the Log screen and the first-run screen only.
@@ -180,6 +201,8 @@ function Shell() {
                   reportTarget={reportTarget}
                   statusSlot={statusSlot}
                   onGoToLog={() => selectScreen('log')}
+                  openLogDate={openLogDate}
+                  onOpenLog={openLogFromHistory}
                 />
               )}
             </main>
