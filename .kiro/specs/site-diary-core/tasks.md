@@ -35,25 +35,25 @@ Workspace rules that apply to every task:
     - _Requirements: 11.5, 11.6_
 
 - [x] 2. Implement Date_Utils (`lib/date.ts`)
-  - [ ] 2.1 Implement the date module
+  - [x] 2.1 Implement the date module
     - Write `todayLocal(clock)`, `isValidLogDate`, `parseLogDate`, `formatLogDate`, `compareLogDates` and `shiftLogDate`.
     - Use the integer triple `{ year, month, day }` only. Never use UTC conversion.
     - Import nothing from the interface layer.
     - _Requirements: 2.1, 2.11, 2.12, 11.2_
 
-  - [ ]* 2.2 Write property test for date validity
+  - [x] 2.2 Write property test for date validity
     - **Property 12: Only real calendar dates in YYYY-MM-DD form are valid Log_Dates**
     - **Validates: Requirements 2.12**
 
-  - [ ]* 2.3 Write property test for date round-trip
+  - [x] 2.3 Write property test for date round-trip
     - **Property 13: Log_Date formatting round-trips**
     - **Validates: Requirements 2.13**
 
-  - [x]* 2.4 Write unit tests for Date_Utils
+  - [x] 2.4 Write unit tests for Date_Utils
     - Cover leap days, month ends, `shiftLogDate` across month and year borders, and `todayLocal` with an injected clock near midnight.
     - _Requirements: 2.1, 2.11, 9.3, 11.5_
 
-- [ ] 3. Implement validators (`lib/validation.ts`)
+- [x] 3. Implement validators (`lib/validation.ts`)
   - [ ] 3.1 Implement the validators and fixed messages
     - Write `MESSAGES`, `validateSiteName`, `validateWorkDone`, `validateWorkersPresent`, `validateQuantity` and `validateItemName`.
     - Names and work done are trimmed. Workers must be a whole number from 0 to 9999. Quantity must be above 0, at most 999999, with at most 2 decimal places.
