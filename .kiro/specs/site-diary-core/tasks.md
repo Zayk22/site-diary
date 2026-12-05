@@ -309,7 +309,7 @@ Workspace rules that apply to every task:
     - _Requirements: 9.1, 9.6, 9.7, 9.8_
 
 - [ ] 12. Check module boundaries
-  - [ ]* 12.1 Write a boundary test
+  - [-]* 12.1 Write a boundary test
     - Read the pure modules with `node:fs` and fail if any import from `app/`, `components/` or `react`, or use `window`, `document`, `localStorage` or `indexedDB`. Cover `lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/sorting.ts`, `lib/exportFile.ts`, `lib/appData.ts`, `lib/validation.ts`, `lib/sample.ts` and the pure half of `lib/photo.ts`. Check the two storage modules import nothing from the interface layer.
     - Fail if `package.json` lists a dependency not present at the start of this plan.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.7_
