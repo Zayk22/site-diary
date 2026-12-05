@@ -200,7 +200,7 @@ Workspace rules that apply to every task:
     - Check line breaks become `%0A`, and that emoji, `&`, `#` and `%` survive.
     - _Requirements: 6.3, 11.5_
 
-- [ ] 8. Implement photo resizing (`lib/photo.ts`)
+- [x] 8. Implement photo resizing (`lib/photo.ts`)
   - [ ] 8.1 Implement the pure photo helpers
     - Write `computeResizedDimensions(original, maxWidth)`: width is the smaller of the original width and the max, height keeps the aspect ratio, rounded to the nearest pixel.
     - Write a small pure helper `planPhotoAdds(existingCount, chosenCount, limit = 6)` that returns how many to add and how many were not added. This helper is not in the design. It gives Property 18 something to test.
