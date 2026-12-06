@@ -249,6 +249,7 @@ export function decodeExportFile(json: string):
 - `components/SiteDiaryProvider.tsx` — Client Component, owns `AppData` state, wraps `textStore`.
 - `components/SiteManager/*`, `components/LogEditor/*`, `components/PhotoManager/*`, `components/MaterialManager/*`, `components/Report/*`, `components/HistoryView/*`, `components/ExportImport/*`, `components/SampleLoader/*` — one folder per requirement area, all Client Components (`'use client'`), built from shared `components/ui/` primitives (`Button`, `TextField`, `Select`, `Notice`, `ConfirmDialog`) that bake in the 56px touch target, 7:1/4.5:1 contrast, and visible-focus rules from the steering doc.
 - `components/ui/Notice.tsx` — the one place that renders a Notice; uses `role="status"` / `aria-live="polite"` so Requirement 10.8 (announce to screen readers) holds for every call site automatically.
+- **Offline support (Requirement 12)** — `public/sw.js` is a plain service worker with the cache `site-diary-v2`. Pages go network first with a 3-second timeout, then the saved copy. Files under `/_next/static` and icons go cache first. `components/OfflineSupport.tsx` registers it (production only) and asks it to save the files the page loaded. `components/offlineStatus.ts` holds the status that the Data screen shows as one line.
 
 ## Data Models
 
@@ -612,3 +613,5 @@ Pure modules (`lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/photo.ts`'
 - Photo storage that fails to open after start-up shows the Photo manager's notice, not the start-up one. The start-up check only tests that IndexedDB exists.
 - Unsaved Log fields are lost when you change tab, because the editor closes. Saved logs and photos are kept.
 - Backups do not include photos. Photos stay only on this device, and restored logs may show "Photo missing".
+- The first visit is not served by the service worker. Offline use starts from the second visit.
+- Old build files stay in the cache. Files under `/_next/static` from earlier builds are not removed until the cache version changes.

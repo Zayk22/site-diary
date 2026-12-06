@@ -6,7 +6,7 @@ Site Diary is a phone-first web app for a site supervisor. The supervisor record
 
 The app runs only in the browser. It has no accounts, no server, no analytics and no network calls. Text data is kept in localStorage. Photos are kept in IndexedDB. Log dates are the user's local calendar date, stored as YYYY-MM-DD text, and are never converted through UTC.
 
-Out of scope: accounts, roles, approvals, money or budgets, a server, AI, analytics, and offline mode.
+Out of scope: accounts, roles, approvals, money or budgets, a server, AI, and analytics.
 
 Assumptions made in this document:
 
@@ -43,6 +43,7 @@ Assumptions made in this document:
 - **Sample_Loader**: The part of Site_Diary that loads the made-up sample data.
 - **Date_Utils**: The pure function module that reads, formats and validates Log_Dates.
 - **Notice**: A short plain-words message shown on screen. A Notice states what happened and, where one exists, what the user can do next.
+- **Service_Worker**: The small script (`public/sw.js`) that the browser runs in the background. It keeps a saved copy of the app's own files so the app can open with no signal.
 
 ## Requirements
 
@@ -199,7 +200,7 @@ Assumptions made in this document:
 15. THE Site_Diary SHALL show a confirmation before an import replaces existing data, stating that current text data will be replaced.
 16. WHEN an import replaces data, THE Site_Diary SHALL show a Notice that states Photos were not imported and that Daily_Logs may show "Photo missing" for earlier Photos.
 17. FOR ALL valid app data, exporting then importing SHALL produce equal text data (round-trip property).
-18. THE Site_Diary SHALL make no network call to read, write, export or import data.
+18. THE Site_Diary SHALL make no network call to read, write, export or import data. The offline Service_Worker (Requirement 12) fetches only the app's own files from the app's own address, and sends no data anywhere.
 
 ### Requirement 9: Try the app with sample data
 
@@ -248,3 +249,15 @@ Assumptions made in this document:
 5. THE Site_Diary SHALL provide Vitest tests for the Report_Builder, the Date_Utils, the Text_Store serialisation, the Export_File format, the WhatsApp link encoding and the History_View ordering and search.
 6. THE Site_Diary SHALL provide fast-check property tests for the round-trip, invariant and metamorphic properties stated in Requirements 2, 5, 6, 7 and 8.
 7. THE Site_Diary SHALL add no dependency beyond those already listed in package.json.
+
+### Requirement 12: Work offline
+
+**User Story:** As a site supervisor, I want the app to open when I have no signal, so that I can keep my diary on site.
+
+#### Acceptance Criteria
+
+1. WHEN the user has opened the Site_Diary once with a signal, THE Site_Diary SHALL open and work with no signal. The first visit is not served by the Service_Worker, so offline use starts from the second visit.
+2. WHEN the device is online, THE Site_Diary SHALL load the newest version, and SHALL use the saved copy only when the network does not answer within 3 seconds or fails.
+3. THE Data screen SHALL show "Ready to work offline" only after the Service_Worker has confirmed its saved copy, and otherwise SHALL show "Not ready for offline use yet. Open the app once while you have a signal."
+4. WHERE the browser does not support service workers, THE Data screen SHALL show "Offline use is not supported in this browser."
+5. THE Service_Worker SHALL ignore every cross-origin request and every request that is not a GET, and SHALL NOT keep or change the WhatsApp link, shares or downloads.

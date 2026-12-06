@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 import { useSiteDiary } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { DataIcon, SendIcon } from '@/components/ui/Icons';
+import { useOfflineStatus } from '@/components/offlineStatus';
+import { CheckIcon, DashIcon, DataIcon, SendIcon } from '@/components/ui/Icons';
 import { todayLocal } from '@/lib/date';
 import { exportAppData, importAppData } from '@/lib/storage/textStore';
 import type { AppData } from '@/lib/types';
@@ -69,6 +70,7 @@ interface PendingRestore {
 /** The Data screen: download a backup, restore from a backup. No network. */
 export function ExportImport() {
   const { data, replaceAllData, showNotice } = useSiteDiary();
+  const offline = useOfflineStatus();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<PendingRestore | null>(null);
   // Set when the download could not start. The person can copy the text by hand.
@@ -149,6 +151,16 @@ export function ExportImport() {
         </p>
         <p className="data-last-line">
           Nothing leaves this device. There is no account and nothing is sent over the internet.
+        </p>
+        <p className="offline-line">
+          {offline === 'ready' ? <CheckIcon /> : <DashIcon />}
+          <span>
+            {offline === 'ready'
+              ? 'Ready to work offline'
+              : offline === 'unsupported'
+                ? 'Offline use is not supported in this browser.'
+                : 'Not ready for offline use yet. Open the app once while you have a signal.'}
+          </span>
         </p>
       </div>
 
