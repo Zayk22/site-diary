@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import type { ReactNode } from 'react';
+import { TapeStrip } from '@/components/TapeStrip';
 import type { NoticeVariant } from '@/components/ui/Notice';
 import {
   addMaterialRequest as addMaterialRequestData,
@@ -155,6 +156,35 @@ const EMPTY: AppData = { sites: [], dailyLogs: [], materialRequests: [], current
 
 const PHOTO_DELETE_FAILED =
   'Some photos could not be deleted from this device. The text was deleted.';
+
+// ---- Loading view ----------------------------------------------------------
+
+/**
+ * Shown until the saved data is read. It is also what the static HTML holds, so it needs
+ * no data and no script: the black header with only "Site Diary", the tape strip, and a
+ * plain message. No spinner and no animation.
+ */
+function LoadingScreen() {
+  return (
+    <>
+      <div className="app-chrome">
+        <header className="app-header on-dark">
+          <div className="app-header-inner">
+            <div className="app-header-top loading-header-top">
+              <span className="app-brand">Site Diary</span>
+            </div>
+          </div>
+        </header>
+        <TapeStrip />
+      </div>
+      <div className="page loading-page">
+        <p role="status" aria-live="polite" className="loading-box">
+          Loading your site diary...
+        </p>
+      </div>
+    </>
+  );
+}
 
 // ---- Provider --------------------------------------------------------------
 
@@ -377,13 +407,7 @@ export function SiteDiaryProvider({ children }: { children: ReactNode }) {
     [data, notice, corrupted, indexedDbAvailable, saveError, ops],
   );
 
-  if (!loaded) {
-    return (
-      <p role="status" className="p-4">
-        Loading...
-      </p>
-    );
-  }
+  if (!loaded) return <LoadingScreen />;
 
   return <SiteDiaryContext.Provider value={value}>{children}</SiteDiaryContext.Provider>;
 }

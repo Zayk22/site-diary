@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSiteDiary } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -28,6 +28,15 @@ export function MaterialManager() {
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  // The pressed button can disappear (a closed form, a delivered or deleted ticket). Focus then
+  // goes back to the heading, after any dialog has closed, so it is never lost.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [focusAsk, setFocusAsk] = useState(0);
+  useEffect(() => {
+    if (focusAsk > 0) titleRef.current?.focus();
+  }, [focusAsk]);
+  const focusTitle = () => setFocusAsk((n) => n + 1);
 
   const site = data.sites.find((s) => s.id === data.currentSiteId) ?? null;
 
@@ -69,6 +78,7 @@ export function MaterialManager() {
       showNotice({ variant: 'error', text: result.error });
     }
     scrollToTop();
+    focusTitle();
   }
 
   function renderList(list: MaterialRequest[]) {
@@ -95,8 +105,12 @@ export function MaterialManager() {
                   setEditingId(null);
                   showNotice({ variant: 'success', text: 'Your changes are saved.' });
                   scrollToTop();
+                  focusTitle();
                 }}
-                onCancel={() => setEditingId(null)}
+                onCancel={() => {
+                  setEditingId(null);
+                  focusTitle();
+                }}
               />
             </li>
           ) : (
@@ -118,7 +132,9 @@ export function MaterialManager() {
 
   return (
     <section aria-labelledby="materials-title" className="material-manager">
-      <h1 id="materials-title">Materials</h1>
+      <h1 id="materials-title" ref={titleRef} tabIndex={-1}>
+        Materials
+      </h1>
 
       {adding ? (
         <div className="ticket">
@@ -138,8 +154,12 @@ export function MaterialManager() {
               setAdding(false);
               showNotice({ variant: 'success', text: 'Your request is added.' });
               scrollToTop();
+              focusTitle();
             }}
-            onCancel={() => setAdding(false)}
+            onCancel={() => {
+              setAdding(false);
+              focusTitle();
+            }}
           />
         </div>
       ) : null}
@@ -171,6 +191,7 @@ export function MaterialManager() {
                 : { variant: 'error', text: result.error },
             );
             scrollToTop();
+            focusTitle();
           }
           setDeletingId(null);
         }}

@@ -445,7 +445,7 @@ Workspace rules that apply to every task:
   - Add a test with the in-memory stand-ins that checks each Notice text.
   - _Requirements: 8.6, 8.7, 8.8, 10.12_
 
-- [ ] 24. Wire all screens into the shell
+- [x] 24. Wire all screens into the shell
   - Replace the placeholders in `components/SiteDiaryApp.tsx` with the real screens: SiteManager, SampleLoader, LogEditor, MaterialManager, report screen, HistoryView and ExportImport.
   - Make sure every action works by keyboard and no screen needs horizontal scrolling at 360px (check the class names used).
   - Make sure no code calls `fetch`, `XMLHttpRequest`, `sendBeacon` or loads a remote script or font.

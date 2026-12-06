@@ -21,7 +21,7 @@
     ink   #141414 on backdrop #D8D7D1 = 12.8 : 1  (body text needs 7:1)
     muted #3A3A36 on backdrop #D8D7D1 =  7.9 : 1  (body text needs 7:1)
   Text on the desktop panel sits on paper, so the paper ratios above apply there.
-  The backdrop is used from 768px up to 1099px only; there the panel is on main.
+  The backdrop is used from 768px up to 1099px only; there the panel is .work-panel.
   From 1100px the page sits on plain ground (ground ratios above), and the text
   sits on the paper .work-panel and the paper report preview, so the paper ratios
   above apply to all text there.
@@ -308,14 +308,20 @@ a {
   outline-color: var(--ink);
 }
 
-/* ---------- Desktop (768px and wider) ----------
-  One shared rule for header, page and tabs: the wrapper is 672px wide with 16px
-  side padding, so the inner edge is exactly 640px wide. The header text, the
-  "Change site" button, the panel's outer edge and the tab group all sit on
-  that same 640px inner edge. The black bars and the tape strip stay full width. */
-@media (min-width: 768px) {
+/* ---------- Tablet (768px to 1099px) ----------
+  One shared rule for header, page, action bar and tabs: the wrapper is 712px wide
+  (680px + 2 * 16px side padding), so the inner edge is exactly 680px wide. The header
+  text, the "Change site" button, notices, the panel's outer edge, the pinned action
+  bar's inner part and the tab group all sit on that same 680px inner edge. The panel
+  is .work-panel (border-box: 680px includes the 3px border and the 32px padding).
+  The black bars and the tape strip stay full width.
+  Bottom room: tabs 71px + 24px = 95px (24px of space above the tabs). With the
+  pinned bar: 71 + 120 = 191px, bar is 83px, so 191 - (71 + 83) = 37px to spare.
+  Report screen: 71 + 151 + 16 + 24 = 262px, bar is 151px, so 40px to spare.
+  From 1100px a separate block below takes over. */
+@media (min-width: 768px) and (max-width: 1099px) {
   :root {
-    --shell-max: calc(var(--column) + 32px);
+    --shell-max: calc(680px + 32px);
   }
 
   html,
@@ -332,10 +338,10 @@ a {
     padding-bottom: calc(var(--tabs-height) + 3px + 120px);
   }
 
-  .page > main {
+  .work-panel {
     box-sizing: border-box;
     width: 100%;
-    padding: 24px;
+    padding: 32px;
     border: 3px solid var(--ink);
     border-radius: var(--radius);
     background: var(--paper);
@@ -1620,4 +1626,79 @@ textarea.field-control {
 
 .data-wrap {
   overflow-wrap: anywhere;
+}
+
+/* ---------- Shell wiring (task 24) ---------- */
+
+/* No screen scrolls sideways at 360px. clip (not hidden) keeps sticky parts working and
+   makes no scroll box. Fixed bars and dialogs are not clipped by it. */
+.page {
+  overflow-x: clip;
+}
+
+.work-panel,
+.page > main,
+.work-panel > main {
+  min-width: 0;
+}
+
+/* Long words (site names, item names, file names) break instead of pushing the page wide. */
+.app-site-name,
+.app-site-location,
+.card-title,
+.card-sub,
+.notice,
+.dialog,
+.status-step,
+.history-date-text,
+.photo-heading > span {
+  overflow-wrap: anywhere;
+}
+
+.photo-heading > span {
+  min-width: 0;
+}
+
+/* The brand and "Change site" never squeeze each other off the screen. */
+.app-brand {
+  min-width: 0;
+}
+
+.header-btn {
+  flex: none;
+}
+
+/* Headings and the main region take focus by script after a screen change. A mouse or
+   touch user sees no ring there; a keyboard user gets the normal focus style. */
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Start-up: same chrome as the app, then one plain line. No spinner, no animation. */
+.loading-header-top {
+  min-height: 44px;
+  margin-bottom: 0;
+}
+
+.loading-box {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (min-width: 1100px) {
+  .loading-header-top {
+    min-height: 0;
+  }
+
+  .loading-page {
+    max-width: var(--column);
+  }
 }

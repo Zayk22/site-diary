@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AppHeader } from '@/components/AppHeader';
 import { BottomTabs } from '@/components/BottomTabs';
@@ -28,6 +28,7 @@ interface ReportTarget {
 
 function ScreenContent({
   screen,
+  siteKey,
   onSaved,
   onPreviewChange,
   reportTarget,
@@ -37,6 +38,8 @@ function ScreenContent({
   onOpenLog,
 }: {
   screen: ScreenId;
+  /** The current site id. A new id gives each screen a fresh start (search, open forms). */
+  siteKey: string;
   onSaved: (saved: ReportTarget) => void;
   onPreviewChange: (text: string) => void;
   reportTarget: ReportTarget | null;
@@ -55,12 +58,13 @@ function ScreenContent({
         />
       );
     case 'history':
-      return <HistoryView onOpenLog={onOpenLog} />;
+      return <HistoryView key={siteKey} onOpenLog={onOpenLog} />;
     case 'materials':
-      return <MaterialManager />;
+      return <MaterialManager key={siteKey} />;
     case 'report':
       return (
         <ReportScreen
+          key={siteKey}
           selectedLogId={reportTarget?.id ?? null}
           selectedLogDate={reportTarget?.logDate ?? null}
           statusSlot={statusSlot}
@@ -150,6 +154,21 @@ function Shell() {
   const siteName = noSites ? 'No site yet' : current ? current.name : 'None picked';
   const location = current ? current.location : '';
 
+  // When the current site changes (picked, deleted, sample, restore), drop what belonged to
+  // the old one: the log just saved, the date History opened and the preview text.
+  // When the last site is deleted, close the site manager so the first-run screen shows.
+  // State is adjusted during render, as React advises for "reset when a value changes".
+  const [seen, setSeen] = useState({ siteId: data.currentSiteId, count: data.sites.length });
+  if (seen.siteId !== data.currentSiteId || seen.count !== data.sites.length) {
+    if (seen.siteId !== data.currentSiteId) {
+      setReportTarget(null);
+      setOpenLogDate(null);
+      setPreviewText('');
+    }
+    if (seen.count > 0 && data.sites.length === 0) setManagingSites(false);
+    setSeen({ siteId: data.currentSiteId, count: data.sites.length });
+  }
+
   // The site manager works with or without sites, so "Change site" is never a dead button.
   const showManager = managingSites;
   // The Data screen stays open with no sites, so a backup can be restored on a new device.
@@ -189,6 +208,23 @@ function Shell() {
     .filter(Boolean)
     .join(' ');
 
+  // After the screen changes, move focus to the new screen's main heading (or the main
+  // region), so keyboard and screen-reader users land on the new content. Not on first load.
+  const mainRef = useRef<HTMLElement>(null);
+  const viewKey = showEmpty ? 'empty' : showManager ? 'sites' : screen;
+  const lastView = useRef(viewKey);
+  useEffect(() => {
+    if (lastView.current === viewKey) return;
+    lastView.current = viewKey;
+    const main = mainRef.current;
+    if (!main) return;
+    const heading = main.querySelector('h1');
+    const target: HTMLElement = heading ?? main;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    window.scrollTo(0, 0);
+    target.focus({ preventScroll: true });
+  }, [viewKey]);
+
   return (
     <>
       <div className="app-chrome">
@@ -210,7 +246,7 @@ function Shell() {
             />
           </div>
           <div className="work-panel">
-            <main>
+            <main ref={mainRef} tabIndex={-1}>
               {showEmpty ? (
                 <div className="first-run-card">
                   <EmptyState addSite={addSite} loadSample={loadSample} />
@@ -220,6 +256,7 @@ function Shell() {
               ) : (
                 <ScreenContent
                   screen={screen}
+                  siteKey={data.currentSiteId ?? 'none'}
                   onSaved={(saved) => {
                     setReportTarget(saved);
                     setScreen('report');

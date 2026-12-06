@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">Site Diary</title>
+  <!-- Ink square (the black border), a tape-yellow band, black ticks. Flat, no gradients. -->
+  <rect x="0" y="0" width="64" height="64" fill="#141414"/>
+  <rect x="6" y="18" width="52" height="28" fill="#FFC72C"/>
+  <!-- Long ticks -->
+  <rect x="10" y="18" width="4" height="18" fill="#141414"/>
+  <rect x="30" y="18" width="4" height="18" fill="#141414"/>
+  <rect x="50" y="18" width="4" height="18" fill="#141414"/>
+  <!-- Short ticks -->
+  <rect x="20" y="18" width="4" height="10" fill="#141414"/>
+  <rect x="40" y="18" width="4" height="10" fill="#141414"/>
+</svg>

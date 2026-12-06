@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Site Diary",
-  description: "A daily log for building sites. Works on your phone.",
+  description:
+    "A simple daily site log for supervisors. Works on your phone. Everything stays on this device.",
 };
 
 export const viewport: Viewport = {

@@ -96,6 +96,14 @@ function LogEditorForm({
   const [formError, setFormError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  // "Delete this log" disappears once the log is gone. Focus then goes back to the heading,
+  // after the dialog has closed, so it is never lost.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [focusAsk, setFocusAsk] = useState(0);
+  useEffect(() => {
+    if (focusAsk > 0) titleRef.current?.focus();
+  }, [focusAsk]);
+
   const existing = findLog(date);
   const photoIds = existing?.photoIds ?? [];
 
@@ -233,6 +241,7 @@ function LogEditorForm({
       setValues(BLANK);
       setErrors({});
       setFormError(null);
+      setFocusAsk((n) => n + 1);
     } else {
       setFormError(result.error);
     }
@@ -272,7 +281,9 @@ function LogEditorForm({
 
   return (
     <section className="log-editor" aria-labelledby="log-title">
-      <h1 id="log-title">Daily log</h1>
+      <h1 id="log-title" ref={titleRef} tabIndex={-1}>
+        Daily log
+      </h1>
 
       <DateBlock
         date={date}

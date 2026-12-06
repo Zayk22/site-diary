@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSiteDiary } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -19,12 +19,23 @@ export function SiteManager({ onDone }: { onDone?: () => void }) {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pickError, setPickError] = useState<string | null>(null);
 
+  // The pressed button can disappear (a picked or deleted site, a closed form). Focus then
+  // goes back to the heading, after the dialog has closed, so it is never lost.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [focusAsk, setFocusAsk] = useState(0);
+  useEffect(() => {
+    if (focusAsk > 0) titleRef.current?.focus();
+  }, [focusAsk]);
+  const focusTitle = () => setFocusAsk((n) => n + 1);
+
   const sites = [...data.sites].sort(byName);
   const deleting = data.sites.find((s) => s.id === deletingId) ?? null;
 
   return (
     <section aria-labelledby="sites-title">
-      <h1 id="sites-title">Sites</h1>
+      <h1 id="sites-title" ref={titleRef} tabIndex={-1}>
+        Sites
+      </h1>
 
       {sites.length === 0 ? <p>No sites yet. Add one below.</p> : null}
 
@@ -42,8 +53,14 @@ export function SiteManager({ onDone }: { onDone?: () => void }) {
                   initialName={site.name}
                   initialLocation={site.location}
                   onSubmit={(input) => renameSite(site.id, input)}
-                  onDone={() => setEditingId(null)}
-                  onCancel={() => setEditingId(null)}
+                  onDone={() => {
+                    setEditingId(null);
+                    focusTitle();
+                  }}
+                  onCancel={() => {
+                    setEditingId(null);
+                    focusTitle();
+                  }}
                 />
               </li>
             );
@@ -61,6 +78,7 @@ export function SiteManager({ onDone }: { onDone?: () => void }) {
                     onClick={() => {
                       const result = selectSite(site.id);
                       setPickError(result.ok ? null : result.error);
+                      focusTitle();
                     }}
                   >
                     Use this site
@@ -96,6 +114,7 @@ export function SiteManager({ onDone }: { onDone?: () => void }) {
         onConfirm={() => {
           if (deleting) deleteSite(deleting.id);
           setDeletingId(null);
+          focusTitle();
         }}
       >
         <p>
