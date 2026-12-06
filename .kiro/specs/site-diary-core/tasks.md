@@ -17,7 +17,7 @@ Workspace rules that apply to every task:
 ## Tasks
 
 - [x] 1. Set up configuration, shared types and test helpers
-  - [ ] 1.1 Configure Next.js for a static, client-only app
+  - [x] 1.1 Configure Next.js for a static, client-only app
     - Read `node_modules/next/dist/docs/01-app/02-guides/static-exports.md` first.
     - In `next.config.ts`, set `output: 'export'` and remove `cacheComponents`, `partialPrefetching` and `experimental.agentFeedback`.
     - _Requirements: 8.18, 10.1_
@@ -54,257 +54,257 @@ Workspace rules that apply to every task:
     - _Requirements: 2.1, 2.11, 9.3, 11.5_
 
 - [x] 3. Implement validators (`lib/validation.ts`)
-  - [ ] 3.1 Implement the validators and fixed messages
+  - [x] 3.1 Implement the validators and fixed messages
     - Write `MESSAGES`, `validateSiteName`, `validateWorkDone`, `validateWorkersPresent`, `validateQuantity` and `validateItemName`.
     - Names and work done are trimmed. Workers must be a whole number from 0 to 9999. Quantity must be above 0, at most 999999, with at most 2 decimal places.
     - _Requirements: 1.3, 2.4, 2.5, 2.6, 4.5, 4.6, 4.7_
 
-  - [ ]* 3.2 Write property test for site names
+  - [x]* 3.2 Write property test for site names
     - **Property 3: Whitespace-only Site names are rejected**
     - **Validates: Requirements 1.3**
 
-  - [ ]* 3.3 Write property test for workers present
+  - [x]* 3.3 Write property test for workers present
     - **Property 7: Workers-present accepts exactly the valid integer range**
     - **Validates: Requirements 2.4, 2.5**
 
-  - [ ]* 3.4 Write property test for work done
+  - [x]* 3.4 Write property test for work done
     - **Property 8: Whitespace-only work-done text is rejected**
     - **Validates: Requirements 2.6**
 
-  - [ ]* 3.5 Write property test for quantity
+  - [x]* 3.5 Write property test for quantity
     - **Property 20: Quantity is accepted exactly within its valid range and precision**
     - **Validates: Requirements 4.5, 4.6**
 
-  - [ ]* 3.6 Write property test for item names
+  - [x]* 3.6 Write property test for item names
     - **Property 21: Whitespace-only item names are rejected**
     - **Validates: Requirements 4.7**
 
-  - [ ]* 3.7 Write unit tests for validation messages
+  - [x]* 3.7 Write unit tests for validation messages
     - Check each message in `MESSAGES` is returned for its failure, and that accepted values are returned cleaned.
     - _Requirements: 1.3, 2.5, 2.6, 4.6, 4.7_
 
 - [x] 4. Implement sorting and search (`lib/sorting.ts`)
-  - [ ] 4.1 Implement the sorting module
+  - [x] 4.1 Implement the sorting module
     - Write `sortMaterialRequests` (open before delivered; within each group today, this week, later), `sortDailyLogsNewestFirst` and `filterLogsByDateSearch` (substring match; empty text returns all).
     - _Requirements: 4.11, 5.8, 7.1, 7.3, 7.4_
 
-  - [ ]* 4.2 Write property test for request ordering
+  - [x]* 4.2 Write property test for request ordering
     - **Property 24: Material_Requests display in open-before-delivered, urgency-ordered groups**
     - **Validates: Requirements 4.11**
 
-  - [ ]* 4.3 Write property test for history ordering
+  - [x]* 4.3 Write property test for history ordering
     - **Property 31: History_View orders Daily_Logs newest-first with no duplicates**
     - **Validates: Requirements 7.1, 7.8**
 
-  - [ ]* 4.4 Write property test for date search
+  - [x]* 4.4 Write property test for date search
     - **Property 32: Date search filters by substring match**
     - **Validates: Requirements 7.3, 7.4**
 
-  - [ ]* 4.5 Write property test for search subset
+  - [x]* 4.5 Write property test for search subset
     - **Property 33: Search results are always a subset that doesn't grow**
     - **Validates: Requirements 7.9**
 
 - [x] 5. Implement app data functions (`lib/appData.ts`)
-  - [ ] 5.1 Implement site functions
+  - [x] 5.1 Implement site functions
     - Write `addSite`, `renameSite`, `deleteSite` and `setCurrentSite`.
     - `deleteSite` removes the Site, its logs and its requests. If it was the current site, it picks the remaining site whose name sorts first, or null.
     - All functions return new data and never change their input. Ids come from the caller.
     - _Requirements: 1.1, 1.2, 1.5, 1.6, 1.7, 11.5_
 
-  - [ ] 5.2 Implement log functions
+  - [x] 5.2 Implement log functions
     - Write `saveLog` (insert, or replace the log with the same site and date), `changeLogDate` (returns a result; rejects a date clash with a message that names the date) and `deleteLog`.
     - _Requirements: 2.8, 2.9, 2.10, 2.14_
 
-  - [ ] 5.3 Implement material request functions
+  - [x] 5.3 Implement material request functions
     - Write `addMaterialRequest` (status always "requested"), `updateMaterialRequest` and `deleteMaterialRequest`.
     - _Requirements: 4.1, 4.8, 4.9, 4.10_
 
-  - [ ]* 5.4 Write property test for site creation
+  - [x]* 5.4 Write property test for site creation
     - **Property 1: Site creation stores what was submitted**
     - **Validates: Requirements 1.1**
 
-  - [ ]* 5.5 Write property test for site rename
+  - [x]* 5.5 Write property test for site rename
     - **Property 2: Renaming a Site preserves its logs and requests**
     - **Validates: Requirements 1.2**
 
-  - [ ]* 5.6 Write property test for current-site fallback
+  - [x]* 5.6 Write property test for current-site fallback
     - **Property 6: Deleting the Current_Site falls back to the alphabetically first remaining Site**
     - **Validates: Requirements 1.7**
 
-  - [ ]* 5.7 Write property test for one log per date
+  - [x]* 5.7 Write property test for one log per date
     - **Property 10: At most one Daily_Log per Site per date**
     - **Validates: Requirements 2.9**
 
-  - [ ]* 5.8 Write property test for date clashes
+  - [x]* 5.8 Write property test for date clashes
     - **Property 11: A Daily_Log cannot be retargeted onto another log's date**
     - **Validates: Requirements 2.10**
 
-  - [ ]* 5.9 Write property test for new requests
+  - [x]* 5.9 Write property test for new requests
     - **Property 19: New Material_Requests start as requested and match their input**
     - **Validates: Requirements 4.1**
 
-  - [ ]* 5.10 Write property test for request edits
+  - [x]* 5.10 Write property test for request edits
     - **Property 22: Material_Request edits round-trip and don't affect other requests**
     - **Validates: Requirements 4.8, 4.9**
 
-  - [ ]* 5.11 Write property test for request deletion
+  - [x]* 5.11 Write property test for request deletion
     - **Property 23: Deleting a Material_Request only removes that request**
     - **Validates: Requirements 4.10**
 
-  - [ ]* 5.12 Write unit tests for app data functions
+  - [x]* 5.12 Write unit tests for app data functions
     - Assert each function leaves its input deeply equal before and after. Cover deleting the last site (current site becomes null).
     - _Requirements: 1.5, 1.7, 2.9, 4.10_
 
 - [x] 6. Implement the Report_Builder (`lib/report.ts`)
-  - [ ] 6.1 Implement `buildReport`
+  - [x] 6.1 Implement `buildReport`
     - Build optional lines, drop empty ones with their labels, then join with `\n`.
     - Leave out the photo count when it is 0. Leave out the materials section and its heading when there are no open requests. Skip delivered requests.
     - Use plain characters only. Read no clock, storage or network. Import nothing from the interface layer.
     - Show each request with item name, quantity, unit and urgency.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 11.1_
 
-  - [ ]* 6.2 Write property test for present and absent fields
+  - [x]* 6.2 Write property test for present and absent fields
     - **Property 25: The Report includes every present field and omits every absent one**
     - **Validates: Requirements 5.2, 5.3, 5.4**
 
-  - [ ]* 6.3 Write property test for the materials section
+  - [x]* 6.3 Write property test for the materials section
     - **Property 26: The materials section exactly mirrors the Open_Requests in display order**
     - **Validates: Requirements 5.5, 5.6, 5.7, 5.8, 5.13**
 
-  - [ ]* 6.4 Write property test for dangling labels
+  - [x]* 6.4 Write property test for dangling labels
     - **Property 27: The Report never contains a dangling label**
     - **Validates: Requirements 5.12**
 
-  - [ ]* 6.5 Write property test for marking a request delivered
+  - [x]* 6.5 Write property test for marking a request delivered
     - **Property 28: Marking a request delivered removes exactly one materials line**
     - **Validates: Requirements 5.14**
 
-  - [ ]* 6.6 Write property test for determinism
+  - [x]* 6.6 Write property test for determinism
     - **Property 29: Report building is deterministic**
     - **Validates: Requirements 5.10**
 
-  - [ ]* 6.7 Write unit tests for report examples
+  - [x]* 6.7 Write unit tests for report examples
     - Cover a full report, a minimal report (work done only), and a report with no open requests, with exact expected text.
     - _Requirements: 5.2, 5.3, 5.4, 5.5, 11.5_
 
 - [x] 7. Implement WhatsApp links (`lib/whatsapp.ts`)
-  - [ ] 7.1 Implement link encoding and decoding
+  - [x] 7.1 Implement link encoding and decoding
     - Write `buildWhatsAppLink` (encode with `encodeURIComponent` into the `text=` parameter) and `decodeWhatsAppMessage`.
     - _Requirements: 6.3, 6.4_
 
-  - [ ]* 7.2 Write property test for link round-trip
+  - [x]* 7.2 Write property test for link round-trip
     - **Property 30: The WhatsApp link round-trips the Report text**
     - **Validates: Requirements 6.3, 6.4**
 
-  - [ ]* 7.3 Write unit tests for link encoding
+  - [x]* 7.3 Write unit tests for link encoding
     - Check line breaks become `%0A`, and that emoji, `&`, `#` and `%` survive.
     - _Requirements: 6.3, 11.5_
 
 - [x] 8. Implement photo resizing (`lib/photo.ts`)
-  - [ ] 8.1 Implement the pure photo helpers
+  - [x] 8.1 Implement the pure photo helpers
     - Write `computeResizedDimensions(original, maxWidth)`: width is the smaller of the original width and the max, height keeps the aspect ratio, rounded to the nearest pixel.
     - Write a small pure helper `planPhotoAdds(existingCount, chosenCount, limit = 6)` that returns how many to add and how many were not added. This helper is not in the design. It gives Property 18 something to test.
     - _Requirements: 3.2, 3.4, 3.5, 3.13_
 
-  - [ ] 8.2 Implement `resizeAndCompressImage`
+  - [x] 8.2 Implement `resizeAndCompressImage`
     - Draw onto a canvas at the computed size and call `canvas.toBlob` with a quality value. Reject with a plain-words reason when the file cannot be read as an image.
     - Keep this in the browser-only half of the file. The pure helpers must not touch `document` or `window`.
     - _Requirements: 3.4, 3.5, 3.6, 3.10_
 
-  - [ ]* 8.3 Write property test for photo dimensions
+  - [x]* 8.3 Write property test for photo dimensions
     - **Property 15: Photo width is capped at 1280px and aspect ratio is preserved**
     - **Validates: Requirements 3.4, 3.5**
 
-  - [ ]* 8.4 Write property test for the photo limit
+  - [x]* 8.4 Write property test for the photo limit
     - **Property 18: Adding photos never exceeds the 6-photo limit**
     - **Validates: Requirements 3.2, 3.13**
 
-  - [ ]* 8.5 Write unit tests for resizing with a mocked canvas
+  - [x]* 8.5 Write unit tests for resizing with a mocked canvas
     - Mock `document.createElement('canvas')` and the image loader. Check the canvas size, the quality argument, and the error for a non-image file.
     - _Requirements: 3.4, 3.6, 3.10_
 
 - [x] 9. Implement the Export_File codec and Text_Store
-  - [ ] 9.1 Implement `lib/exportFile.ts`
+  - [x] 9.1 Implement `lib/exportFile.ts`
     - Write `encodeExportFile` (drops `currentSiteId` and photos) and `decodeExportFile`. It checks JSON, `version === 1`, required fields and enum values, and returns a reason in plain words on failure.
     - _Requirements: 8.10, 8.12, 8.13, 8.17_
 
-  - [ ] 9.2 Implement `lib/storage/textStore.ts`
+  - [x] 9.2 Implement `lib/storage/textStore.ts`
     - Write `loadAppData` (never throws; on missing data returns empty data; on corrupt data returns empty data with `corrupted: true` and leaves the raw text alone), `saveAppData` (returns a reason on failure), `exportAppData` and `importAppData` (via `decodeExportFile`).
     - Import nothing from the interface layer.
     - _Requirements: 8.1, 8.3, 8.5, 8.6, 8.7, 8.12, 8.13, 8.14, 11.3_
 
-  - [ ]* 9.3 Write property test for Text_Store round-trip
+  - [x]* 9.3 Write property test for Text_Store round-trip
     - **Property 34: App data round-trips through the Text_Store**
     - **Validates: Requirements 8.3, 8.4**
 
-  - [ ]* 9.4 Write property test for corrupt stored text
+  - [x]* 9.4 Write property test for corrupt stored text
     - **Property 35: Corrupt stored text never crashes or loses the raw value**
     - **Validates: Requirements 8.6**
 
-  - [ ]* 9.5 Write property test for invalid imports
+  - [x]* 9.5 Write property test for invalid imports
     - **Property 37: Invalid import files never change existing data**
     - **Validates: Requirements 8.12, 8.13**
 
-  - [ ]* 9.6 Write property test for export and import
+  - [x]* 9.6 Write property test for export and import
     - **Property 38: Export then import round-trips the text data**
     - **Validates: Requirements 8.10, 8.14, 8.17**
 
-  - [ ]* 9.7 Write property test for the current site after reload
+  - [x]* 9.7 Write property test for the current site after reload
     - **Property 5: Current_Site survives a reload**
     - **Validates: Requirements 1.6**
 
-  - [ ]* 9.8 Write property test for saved logs
+  - [x]* 9.8 Write property test for saved logs
     - **Property 9: Saved Daily_Logs round-trip through the Text_Store**
     - **Validates: Requirements 2.8**
 
-  - [ ]* 9.9 Write unit tests for Text_Store errors
+  - [x]* 9.9 Write unit tests for Text_Store errors
     - Use the in-memory `localStorage` stand-in. Cover missing data, corrupt data left unchanged until the next save, `setItem` throwing, and a few fixed Export_File examples.
     - _Requirements: 8.5, 8.6, 8.7, 8.12, 8.13, 11.5_
 
 - [x] 10. Implement the Photo_Store (`lib/storage/photoStore.ts`)
-  - [ ] 10.1 Implement the photo store
+  - [x] 10.1 Implement the photo store
     - Write `putPhoto` (returns a reason on failure), `getPhoto` (resolves `undefined` when missing), `deletePhoto`, `deletePhotosForLog` and `isIndexedDbAvailable`.
     - Import nothing from the interface layer.
     - _Requirements: 3.7, 3.11, 3.12, 8.2, 8.8, 11.4_
 
-  - [ ]* 10.2 Write property test for photo round-trip
+  - [x]* 10.2 Write property test for photo round-trip
     - **Property 16: Saved Photos round-trip through the Photo_Store**
     - **Validates: Requirements 3.7**
 
-  - [ ]* 10.3 Write property test for photo removal
+  - [x]* 10.3 Write property test for photo removal
     - **Property 17: Removing a Photo leaves the others unchanged**
     - **Validates: Requirements 3.9**
 
-  - [ ]* 10.4 Write property test for site deletion with photos
+  - [x]* 10.4 Write property test for site deletion with photos
     - **Property 4: Deleting a Site cascades completely**
     - Combine `deleteSite` with `deletePhoto` on the in-memory stand-in.
     - **Validates: Requirements 1.5**
 
-  - [ ]* 10.5 Write property test for log deletion with photos
+  - [x]* 10.5 Write property test for log deletion with photos
     - **Property 14: Deleting a Daily_Log cascades to its Photos**
     - Combine `deleteLog` with `deletePhoto` on the in-memory stand-in.
     - **Validates: Requirements 2.14**
 
-  - [ ]* 10.6 Write unit tests for Photo_Store errors
+  - [x]* 10.6 Write unit tests for Photo_Store errors
     - Cover a failing write (reason returned), a missing photo (`undefined`), and IndexedDB unavailable.
     - _Requirements: 3.11, 3.12, 8.8, 11.5_
 
 - [x] 11. Implement sample data (`lib/sample.ts`)
-  - [ ] 11.1 Implement the sample builder and loader
+  - [x] 11.1 Implement the sample builder and loader
     - Write `SAMPLE_SITE_NAME`, `buildSampleData(today)` and `addSampleData(data, today)`.
     - Sample has one Site "Demo Estate, Block C", three logs on today and the two days before (via `shiftLogDate`), at least two requests with different statuses, no photos, and made-up names only.
     - `addSampleData` adds nothing and returns `added: false` if the sample site exists. Otherwise it adds the sample beside existing data and makes it the current site.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7_
 
-  - [ ]* 11.2 Write property test for loading the sample twice
+  - [x]* 11.2 Write property test for loading the sample twice
     - **Property 39: Loading the sample data twice adds only one sample Site**
     - **Validates: Requirements 9.4, 9.5**
 
-  - [ ]* 11.3 Write property test for sample dates
+  - [x]* 11.3 Write property test for sample dates
     - **Property 40: Sample dates are today and the two days before it**
     - **Validates: Requirements 9.3**
 
-  - [ ]* 11.4 Write unit tests for the sample scenario
+  - [x]* 11.4 Write unit tests for the sample scenario
     - Check three logs, two requests with different statuses, no photos, the sample site becomes current, and sample data deletes like any other site.
     - _Requirements: 9.1, 9.6, 9.7, 9.8_
 
@@ -451,7 +451,7 @@ Workspace rules that apply to every task:
   - Make sure no code calls `fetch`, `XMLHttpRequest`, `sendBeacon` or loads a remote script or font.
   - _Requirements: 1.8, 7.7, 8.18, 10.1, 10.5, 10.9_
 
-- [ ] 25. Final checkpoint - Ensure all tests pass
+- [x] 25. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
   - Run the tests (with approval), report the results, and stop.
 

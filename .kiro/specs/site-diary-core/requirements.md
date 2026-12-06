@@ -88,9 +88,9 @@ Assumptions made in this document:
 
 #### Acceptance Criteria
 
-1. THE Photo_Manager SHALL provide one control to take a photo with the camera and one control to choose a photo from the gallery.
+1. THE Photo_Manager SHALL provide one "Add photos" control that opens the device file picker, so that the phone offers the camera and the gallery.
 2. THE Photo_Manager SHALL allow from 0 to 6 Photos on one Daily_Log.
-3. WHEN a Daily_Log already has 6 Photos, THE Photo_Manager SHALL disable both add controls and show a Notice that states the limit of 6 Photos.
+3. WHEN a Daily_Log already has 6 Photos, THE Photo_Manager SHALL disable the add control and show a Notice that states the limit of 6 Photos.
 4. WHEN the user adds a Photo, THE Photo_Manager SHALL resize the image so that its width is at most 1280 pixels, keeping the aspect ratio.
 5. WHEN the user adds a Photo that is 1280 pixels wide or narrower, THE Photo_Manager SHALL keep its width unchanged.
 6. WHEN the user adds a Photo, THE Photo_Manager SHALL compress the resized image before saving it.
@@ -223,7 +223,7 @@ Assumptions made in this document:
 #### Acceptance Criteria
 
 1. THE Site_Diary SHALL show every screen without horizontal scrolling at a viewport width of 360 pixels.
-2. THE Site_Diary SHALL make every button and form control at least 56 pixels high, and every button and checkbox at least 56 pixels wide.
+2. THE Site_Diary SHALL make every button and form control used while logging at least 56 pixels high, and every button and checkbox at least 56 pixels wide, except that the site switcher button in the header SHALL be at least 44 pixels high.
 3. THE Site_Diary SHALL use text and background colours with a contrast ratio of at least 7:1 for body text and at least 4.5:1 for large text and control borders.
 4. THE Site_Diary SHALL show a visible focus outline on every control that can take keyboard focus.
 5. THE Site_Diary SHALL allow every action to be done with the keyboard alone.

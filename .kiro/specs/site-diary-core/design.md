@@ -606,3 +606,9 @@ Each property test is tagged with a comment in this format:
 ```
 
 Pure modules (`lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/photo.ts`'s dimension math, `lib/sorting.ts`, `lib/exportFile.ts`, `lib/appData.ts`, `lib/validation.ts`, `lib/sample.ts`) are tested directly with no mocking. `textStore` and `photoStore` are tested against hand-written in-memory stand-ins for `localStorage` (a plain object with `getItem`, `setItem`, `removeItem`) and IndexedDB (stubs limited to the four methods the store uses), passed in or installed on `globalThis` by the test. UI-level behavior that genuinely depends on rendering (touch target size, contrast, focus outlines, reduced motion, screen-reader announcement) is checked with targeted assertions against the class names and ARIA attributes defined in the shared `components/ui/` primitives, not property tests, since there is no "for all inputs" to generalize over — this follows the design guidance to skip PBT for pure UI/accessibility rendering checks (Requirement 10.1–10.12) and rely on unit/example tests and manual review instead.
+
+## Known limits
+
+- Photo storage that fails to open after start-up shows the Photo manager's notice, not the start-up one. The start-up check only tests that IndexedDB exists.
+- Unsaved Log fields are lost when you change tab, because the editor closes. Saved logs and photos are kept.
+- Backups do not include photos. Photos stay only on this device, and restored logs may show "Photo missing".
