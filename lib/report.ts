@@ -3,8 +3,8 @@
 // Report layout (plain characters only, so WhatsApp shows it as written):
 //
 //   Site: <name>
-//   Date: <YYYY-MM-DD>
-//   Weather: <sunny | cloudy | rain>        (left out when not set)
+//   Date: <weekday day month year>, for example Saturday 5 December 2026
+//   Weather: <Sunny | Cloudy | Rain>        (left out when not set)
 //   Workers present: <number>               (left out when not set; 0 is shown)
 //   Work done: <text>
 //   Problems: <text>                        (left out when empty)
@@ -14,8 +14,20 @@
 //   - <item>: <quantity> <unit> (needed <urgency>)
 
 import type { LogDate } from "./date";
+import { formatLongDate } from "./dateNames";
 import { sortMaterialRequests } from "./sorting";
 import type { MaterialRequest, Weather } from "./types";
+
+const WEATHER_TEXT: Record<Weather, string> = {
+  sunny: "Sunny",
+  cloudy: "Cloudy",
+  rain: "Rain",
+};
+
+/** Weather with a capital first letter, as the report shows it. */
+export function weatherText(weather: Weather): string {
+  return WEATHER_TEXT[weather] ?? weather;
+}
 
 export interface ReportInput {
   siteName: string;
@@ -43,8 +55,8 @@ function requestLine(request: MaterialRequest): string {
 export function buildReport(input: ReportInput): string {
   const optionalLines: Array<string | null> = [
     field("Site", input.siteName),
-    field("Date", input.logDate),
-    input.weather === null ? null : field("Weather", input.weather),
+    field("Date", formatLongDate(input.logDate)),
+    input.weather === null ? null : field("Weather", weatherText(input.weather)),
     input.workersPresent === null ? null : field("Workers present", String(input.workersPresent)),
     field("Work done", input.workDone),
     field("Problems", input.problems),

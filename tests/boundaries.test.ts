@@ -140,6 +140,7 @@ function findInterfaceImports(source: string): string[] {
 
 const PURE_MODULES = [
   "lib/date.ts",
+  "lib/dateNames.ts",
   "lib/report.ts",
   "lib/whatsapp.ts",
   "lib/sorting.ts",

@@ -36,8 +36,8 @@ describe("buildReport", () => {
     expect(buildReport(input)).toBe(
       [
         "Site: Demo Estate, Block C",
-        "Date: 2025-03-14",
-        "Weather: sunny",
+        "Date: Friday 14 March 2025",
+        "Weather: Sunny",
         "Workers present: 12",
         "Work done: Poured the slab for the east wing.",
         "Problems: Rebar delivery was late.",
@@ -64,9 +64,11 @@ describe("buildReport", () => {
     };
 
     expect(buildReport(input)).toBe(
-      ["Site: Demo Estate, Block C", "Date: 2025-03-14", "Work done: Cleared the access road."].join(
-        "\n",
-      ),
+      [
+        "Site: Demo Estate, Block C",
+        "Date: Friday 14 March 2025",
+        "Work done: Cleared the access road.",
+      ].join("\n"),
     );
   });
 
@@ -85,11 +87,51 @@ describe("buildReport", () => {
     expect(buildReport(input)).toBe(
       [
         "Site: Demo Estate, Block C",
-        "Date: 2025-03-15",
-        "Weather: rain",
+        "Date: Saturday 15 March 2025",
+        "Weather: Rain",
         "Workers present: 0",
         "Work done: Site closed for heavy rain.",
       ].join("\n"),
     );
+  });
+});
+
+function dateLine(logDate: string, weather: ReportInput["weather"] = null): string[] {
+  const text = buildReport({
+    siteName: SITE,
+    logDate,
+    weather,
+    workersPresent: null,
+    workDone: "Work.",
+    problems: "",
+    photoCount: 0,
+    openRequests: [],
+  });
+  return text.split("\n");
+}
+
+describe("report date and weather wording", () => {
+  const cases: Array<[string, string]> = [
+    ["2026-12-05", "Saturday 5 December 2026"], // a Saturday, day without leading zero
+    ["2025-01-05", "Sunday 5 January 2025"], // a Sunday
+    ["2024-02-29", "Thursday 29 February 2024"], // leap day
+    ["2025-01-01", "Wednesday 1 January 2025"], // day 1, start of year
+    ["2025-12-31", "Wednesday 31 December 2025"], // day 31, end of year
+    ["2026-01-01", "Thursday 1 January 2026"], // across the year border
+    ["0005-01-01", "Saturday 1 January 5"], // year below 1000 is a plain number
+  ];
+
+  it.each(cases)("shows %s as %s", (logDate, expected) => {
+    expect(dateLine(logDate)[1]).toBe(`Date: ${expected}`);
+  });
+
+  it("starts the weather with a capital letter", () => {
+    expect(dateLine("2025-03-14", "sunny")).toContain("Weather: Sunny");
+    expect(dateLine("2025-03-14", "cloudy")).toContain("Weather: Cloudy");
+    expect(dateLine("2025-03-14", "rain")).toContain("Weather: Rain");
+  });
+
+  it("leaves out the weather line when no weather is set", () => {
+    expect(dateLine("2025-03-14").some((line) => line.startsWith("Weather"))).toBe(false);
   });
 });

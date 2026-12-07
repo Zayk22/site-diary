@@ -1,6 +1,7 @@
 import { describe, it } from "vitest";
 import fc from "fast-check";
 import { buildReport } from "@/lib/report";
+import { oracleLongDate, oracleWeather } from "../helpers/dateOracle";
 import { linesOf, reportCaseArb, toReportInput } from "../helpers/reportInput";
 
 describe("report fields", () => {
@@ -22,9 +23,9 @@ describe("report fields", () => {
         const problems = log.problems.trim();
         return (
           only("Site", site.name.trim()) &&
-          only("Date", log.logDate) &&
+          only("Date", oracleLongDate(log.logDate)) &&
           only("Work done", log.workDone.trim()) &&
-          only("Weather", log.weather) &&
+          only("Weather", log.weather === null ? null : oracleWeather(log.weather)) &&
           only("Workers present", log.workersPresent === null ? null : String(log.workersPresent)) &&
           only("Problems", problems === "" ? null : problems) &&
           only("Photos", log.photoIds.length === 0 ? null : String(log.photoIds.length))

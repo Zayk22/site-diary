@@ -2,6 +2,7 @@
 // every function returns a new array.
 
 import { compareLogDates } from "./date";
+import { dateSearchTexts } from "./dateNames";
 import type { DailyLog, MaterialRequest, Urgency } from "./types";
 
 const URGENCY_RANK: Record<Urgency, number> = {
@@ -31,10 +32,22 @@ export function sortDailyLogsNewestFirst(logs: DailyLog[]): DailyLog[] {
 }
 
 /**
- * Keeps the logs whose Log_Date contains the search text. Empty text keeps
- * all logs. The original order is kept.
+ * Keeps the logs that match the search text. The original order is kept.
+ *
+ * Rule: the text is trimmed and lowercased. If nothing is left (empty or only
+ * spaces) all logs are kept. Otherwise a log matches when that text is a
+ * substring of its YYYY-MM-DD text, its full month name or its full weekday
+ * name (names in lowercase). This is a substring match, so "dec" finds
+ * December and "sat" finds Saturday only. "day" matches every weekday (all
+ * seven names end in "day"), and "u" matches several names. That is expected.
+ *
+ * Choice: one trimmed text is used for the date text and the names, so a
+ * trailing space added by a phone keyboard after a word does not hide results.
+ * Numeric searches such as "2026-12" or "-12-" behave as before. The only
+ * change from the old rule is that spaces around the text are ignored.
  */
 export function filterLogsByDateSearch(logs: DailyLog[], searchText: string): DailyLog[] {
-  if (searchText === "") return [...logs];
-  return logs.filter((log) => log.logDate.includes(searchText));
+  const needle = searchText.trim().toLowerCase();
+  if (needle === "") return [...logs];
+  return logs.filter((log) => dateSearchTexts(log.logDate).some((text) => text.includes(needle)));
 }

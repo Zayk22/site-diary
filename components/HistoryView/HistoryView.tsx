@@ -129,9 +129,8 @@ export function HistoryView({ onOpenLog }: HistoryViewProps) {
       <div ref={searchWrap}>
         <TextField
           label="Search by date"
-          hint="Type part of a date, for example 2026-03."
+          hint="Type a month, a day or part of a date, for example December or 2026-12."
           type="text"
-          inputMode="numeric"
           autoComplete="off"
           value={search}
           onChange={(event) => setSearch(event.target.value)}

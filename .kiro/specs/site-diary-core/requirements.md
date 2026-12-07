@@ -142,6 +142,8 @@ Assumptions made in this document:
 13. FOR ALL valid inputs, the number of materials lines in the Report SHALL equal the number of Open_Requests in the input (invariant property).
 14. FOR ALL valid inputs, changing the Status of a Material_Request to delivered SHALL reduce the number of materials lines in the Report by exactly one (metamorphic property).
 15. WHEN the user opens the Report screen for a Daily_Log, THE Site_Diary SHALL show the Report text exactly as the Sender will send it.
+16. THE Report_Builder SHALL show the Log_Date as the weekday name, the day number without a leading zero, the month name and the year, separated by single spaces (for example "Saturday 5 December 2026"), worked out from the local date parts without UTC conversion.
+17. THE Report_Builder SHALL show the Weather starting with a capital letter ("Sunny", "Cloudy" or "Rain").
 
 ### Requirement 6: Send the report
 
@@ -169,7 +171,7 @@ Assumptions made in this document:
 
 1. THE History_View SHALL list the Daily_Logs of the Current_Site with the newest Log_Date first.
 2. THE History_View SHALL show for each Daily_Log the Log_Date, the Weather and the number of workers present.
-3. WHEN the user types a date or part of a date in YYYY-MM-DD form into the search box, THE History_View SHALL show only the Daily_Logs whose Log_Date contains the typed text.
+3. WHEN the user types text into the search box, THE History_View SHALL show only the Daily_Logs whose Log_Date text (YYYY-MM-DD), month name or weekday name contains the typed text, ignoring letter case and spaces around the typed text.
 4. WHEN the search box is empty, THE History_View SHALL show all Daily_Logs of the Current_Site.
 5. IF no Daily_Log matches the search text, THEN THE History_View SHALL show a Notice that states no logs match and offer a way to clear the search.
 6. WHILE the Current_Site has no Daily_Logs, THE History_View SHALL show a Notice that states there are no logs yet and offer a way to start today's log.

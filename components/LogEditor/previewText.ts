@@ -14,7 +14,8 @@
 // work-done text that looks like a label cannot confuse it. If the real report
 // does not look as expected, the real report is returned as it is.
 
-import { buildReport, MATERIALS_HEADING } from '@/lib/report';
+import { formatLongDate } from '@/lib/dateNames';
+import { buildReport, MATERIALS_HEADING, weatherText } from '@/lib/report';
 import type { ReportInput } from '@/lib/report';
 
 export const NOT_RECORDED = 'Not recorded';
@@ -32,8 +33,8 @@ function fieldSpecs(input: ReportInput): FieldSpec[] {
   };
   return [
     { label: 'Site', value: text(input.siteName) },
-    { label: 'Date', value: text(input.logDate) },
-    { label: 'Weather', value: input.weather === null ? null : text(input.weather) },
+    { label: 'Date', value: text(formatLongDate(input.logDate)) },
+    { label: 'Weather', value: input.weather === null ? null : text(weatherText(input.weather)) },
     {
       label: 'Workers present',
       value: input.workersPresent === null ? null : String(input.workersPresent),
