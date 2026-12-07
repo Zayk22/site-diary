@@ -611,7 +611,7 @@ Pure modules (`lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/photo.ts`'
 ## Known limits
 
 - Photo storage that fails to open after start-up shows the Photo manager's notice, not the start-up one. The start-up check only tests that IndexedDB exists.
-- Unsaved Log fields are lost when you change tab, because the editor closes. Saved logs and photos are kept.
+- Unsaved Log fields are kept in memory only and are lost if the page reloads.
 - Backups do not include photos. Photos stay only on this device, and restored logs may show "Photo missing".
 - The first visit is not served by the service worker. Offline use starts from the second visit.
 - Old build files stay in the cache. Files under `/_next/static` from earlier builds are not removed until the cache version changes.

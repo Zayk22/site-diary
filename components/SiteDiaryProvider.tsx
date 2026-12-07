@@ -93,6 +93,8 @@ export interface SiteDiaryContextValue {
   indexedDbAvailable: boolean;
   /** Plain-words reason of the last failed save, or null. The change stays in memory. */
   saveError: string | null;
+  /** Goes up by one each time a restore replaces all data. Screens use it to drop in-memory drafts. */
+  restoreCount: number;
 
   showNotice: (notice: AppNotice) => void;
   clearNotice: () => void;
@@ -200,6 +202,7 @@ export function SiteDiaryProvider({ children }: { children: ReactNode }) {
   const [corrupted, setCorrupted] = useState(false);
   const [indexedDbAvailable, setIndexedDbAvailable] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [restoreCount, setRestoreCount] = useState(0);
 
   // Always holds the newest data, so two operations in one event see each other.
   const dataRef = useRef<AppData>(EMPTY);
@@ -214,7 +217,10 @@ export function SiteDiaryProvider({ children }: { children: ReactNode }) {
     setLoaded(true);
   }, []);
 
-  const ops = useMemo<Omit<SiteDiaryContextValue, 'data' | 'notice' | 'corrupted' | 'indexedDbAvailable' | 'saveError'>>(() => {
+  const ops = useMemo<Omit<
+    SiteDiaryContextValue,
+    'data' | 'notice' | 'corrupted' | 'indexedDbAvailable' | 'saveError' | 'restoreCount'
+  >>(() => {
     /** Keeps the change in memory, then saves. A failed save is shown, never hidden. */
     function commit(next: AppData): void {
       dataRef.current = next;
@@ -395,6 +401,7 @@ export function SiteDiaryProvider({ children }: { children: ReactNode }) {
       replaceAllData(next) {
         dataRef.current = next;
         setData(next);
+        setRestoreCount((n) => n + 1);
         const saved = saveAppData(next);
         if (saved.ok) {
           setSaveError(null);
@@ -408,8 +415,8 @@ export function SiteDiaryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<SiteDiaryContextValue>(
-    () => ({ data, notice, corrupted, indexedDbAvailable, saveError, ...ops }),
-    [data, notice, corrupted, indexedDbAvailable, saveError, ops],
+    () => ({ data, notice, corrupted, indexedDbAvailable, saveError, restoreCount, ...ops }),
+    [data, notice, corrupted, indexedDbAvailable, saveError, restoreCount, ops],
   );
 
   if (!loaded) return <LoadingScreen />;

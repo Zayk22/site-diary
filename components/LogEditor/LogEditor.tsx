@@ -20,6 +20,7 @@ import { ProgressStrip } from './ProgressStrip';
 import { buildPreviewText } from './previewText';
 import { WeatherChoice } from './WeatherChoice';
 import { WorkersStepper } from './WorkersStepper';
+import type { LogDraft, LogDraftStore } from './useLogDrafts';
 
 const BAD_DATE = 'Please enter a valid date, like 2025-03-21.';
 
@@ -30,17 +31,23 @@ export interface LogEditorProps {
   onPreviewChange?: (text: string) => void;
   /** The Log_Date to open first (YYYY-MM-DD). Today when not given or not a real date. */
   initialDate?: string;
+  /** In-memory store for unsaved values. Without it, unsaved values are lost on leaving. */
+  drafts?: LogDraftStore;
 }
 
 /** Form values as text, so a half-typed value is never lost. */
-interface FormValues {
-  weather: Weather | null;
-  workers: string;
-  workDone: string;
-  problems: string;
-}
+type FormValues = LogDraft;
 
 const BLANK: FormValues = { weather: null, workers: '', workDone: '', problems: '' };
+
+function sameValues(a: FormValues, b: FormValues): boolean {
+  return (
+    a.weather === b.weather &&
+    a.workers === b.workers &&
+    a.workDone === b.workDone &&
+    a.problems === b.problems
+  );
+}
 
 function valuesFromLog(log: DailyLog): FormValues {
   return {
@@ -78,20 +85,44 @@ function LogEditorForm({
   onSaved,
   onPreviewChange,
   initialDate,
+  drafts,
 }: LogEditorProps & { site: Site }) {
   const { data, saveLog, changeLogDate, deleteLog } = useSiteDiary();
 
   const findLog = (date: string): DailyLog | undefined =>
     data.dailyLogs.find((l) => l.siteId === site.id && l.logDate === date);
 
-  const [date, setDate] = useState<string>(() =>
-    initialDate !== undefined && isValidLogDate(initialDate) ? initialDate : todayLocal(),
-  );
-  const [values, setValues] = useState<FormValues>(() => {
+  // The date, the saved (or blank) values and the values to show first. A stored draft
+  // for this site and date wins over the saved log.
+  const [start] = useState(() => {
     const first = initialDate !== undefined && isValidLogDate(initialDate) ? initialDate : todayLocal();
     const opened = data.dailyLogs.find((l) => l.siteId === site.id && l.logDate === first);
-    return opened ? valuesFromLog(opened) : BLANK;
+    const base = opened ? valuesFromLog(opened) : BLANK;
+    return { first, base, shown: drafts?.get(site.id, first) ?? base };
   });
+  const [date, setDate] = useState<string>(start.first);
+  const [values, setValues] = useState<FormValues>(start.shown);
+  // What the form is compared with: the saved values, or blank for a new log.
+  // Moves to the saved values after a save or a delete.
+  const baseline = useRef<FormValues>(start.base);
+  // The newest date and values, for the flush when the editor closes.
+  const latest = useRef<{ date: string; values: FormValues } | null>(null);
+
+  // Keeps the draft for this site and date up to date: stored when the form differs
+  // from the baseline, removed when it does not.
+  useEffect(() => {
+    latest.current = { date, values };
+    drafts?.set(site.id, date, sameValues(values, baseline.current) ? null : values);
+  }, [drafts, site.id, date, values]);
+
+  // One last write when the editor closes, so the draft is current.
+  useEffect(() => {
+    return () => {
+      const l = latest.current;
+      if (!l) return;
+      drafts?.set(site.id, l.date, sameValues(l.values, baseline.current) ? null : l.values);
+    };
+  }, [drafts, site.id]);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -131,12 +162,28 @@ function LogEditorForm({
         setErrors((prev) => ({ ...prev, date: result.error }));
         return false;
       }
+      // The saved log moved, so the old date has no draft. The effect stores the form
+      // values for the new date (replacing any draft there) if they differ from the log.
+      drafts?.set(site.id, date, null);
       setDate(newDate);
     } else {
-      // Nothing saved yet: open the other day. If it has a log, show that log.
-      setDate(newDate);
+      // Nothing saved yet: open the other day. A draft for that day wins, then its saved
+      // log. With neither, the typed values move to the new day and the old day's draft goes.
+      // Otherwise the old day's draft stays, because the effect stored it earlier.
       const other = findLog(newDate);
-      if (other) setValues(valuesFromLog(other));
+      const stored = drafts?.get(site.id, newDate);
+      setDate(newDate);
+      if (stored) {
+        setValues(stored);
+        baseline.current = other ? valuesFromLog(other) : BLANK;
+      } else if (other) {
+        const saved = valuesFromLog(other);
+        setValues(saved);
+        baseline.current = saved;
+      } else {
+        baseline.current = BLANK;
+        drafts?.set(site.id, date, null);
+      }
     }
     setErrors((prev) => ({ ...prev, date: undefined }));
     return true;
@@ -166,6 +213,9 @@ function LogEditorForm({
       photoIds,
     });
     if (result.ok) {
+      // Saved: these values are the baseline now, so there is no draft.
+      baseline.current = values;
+      drafts?.set(site.id, date, null);
       setErrors({});
       setFormError(null);
       onSaved?.({ id: logId, logDate: date });
@@ -219,6 +269,9 @@ function LogEditorForm({
             : 'Fix the errors above before adding photos.',
       };
     }
+    // The form values were saved with the new log: they are the baseline now.
+    baseline.current = values;
+    drafts?.set(site.id, date, null);
     setErrors({});
     setFormError(null);
     photoBase.current = base;
@@ -238,6 +291,8 @@ function LogEditorForm({
     if (!existing) return;
     const result = deleteLog(existing.id);
     if (result.ok) {
+      baseline.current = BLANK;
+      drafts?.set(site.id, date, null);
       setValues(BLANK);
       setErrors({});
       setFormError(null);

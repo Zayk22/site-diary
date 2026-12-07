@@ -13,6 +13,8 @@ import { EmptyState } from '@/components/SampleLoader';
 import { ExportImport } from '@/components/ExportImport';
 import { HistoryView } from '@/components/HistoryView';
 import { LogEditor } from '@/components/LogEditor';
+import { useLogDrafts } from '@/components/LogEditor/useLogDrafts';
+import type { LogDraftStore } from '@/components/LogEditor/useLogDrafts';
 import { MaterialManager } from '@/components/MaterialManager';
 import { ReportScreen } from '@/components/Report';
 import { SiteManager } from '@/components/SiteManager';
@@ -36,7 +38,9 @@ function ScreenContent({
   onGoToLog,
   openLogDate,
   onOpenLog,
+  drafts,
 }: {
+  drafts: LogDraftStore;
   screen: ScreenId;
   /** The current site id. A new id gives each screen a fresh start (search, open forms). */
   siteKey: string;
@@ -55,6 +59,7 @@ function ScreenContent({
           onSaved={onSaved}
           onPreviewChange={onPreviewChange}
           initialDate={openLogDate ?? undefined}
+          drafts={drafts}
         />
       );
     case 'history':
@@ -166,7 +171,9 @@ function Shell() {
   const [openLogDate, setOpenLogDate] = useState<string | null>(null);
   // Where the Report screen draws its status panel (the second column from 1100px).
   const [statusSlot, setStatusSlot] = useState<HTMLElement | null>(null);
-  const { data, addSite, loadSample } = useSiteDiary();
+  const { data, addSite, loadSample, restoreCount } = useSiteDiary();
+  // Unsaved Log fields, kept in memory only. Cleared on a site change and on a restore.
+  const drafts = useLogDrafts(data.currentSiteId, restoreCount);
   const noSites = data.sites.length === 0;
   const current = data.sites.find((s) => s.id === data.currentSiteId) ?? null;
 
@@ -197,8 +204,19 @@ function Shell() {
   const selectScreen = (id: ScreenId) => {
     setManagingSites(false);
     setReportTarget(null);
-    setOpenLogDate(null);
+    // The Log tab reopens the day with an unsaved draft; with no draft it opens today.
+    setOpenLogDate(id === 'log' && data.currentSiteId !== null ? drafts.lastDate(data.currentSiteId) : null);
     setScreen(id);
+  };
+
+  // Opening the site manager closes the Log editor. Remember the day being edited, so
+  // coming back reopens it with its draft.
+  const openSiteManager = () => {
+    if (screen === 'log' && data.currentSiteId !== null) {
+      const resume = drafts.lastDate(data.currentSiteId);
+      if (resume !== null) setOpenLogDate(resume);
+    }
+    setManagingSites(true);
   };
 
   // History opens a chosen log in the Log editor. The nav then shows Log.
@@ -250,7 +268,7 @@ function Shell() {
         <AppHeader
           siteName={siteName}
           location={location}
-          onChangeSite={() => setManagingSites(true)}
+          onChangeSite={openSiteManager}
         />
         <TapeStrip />
       </div>
@@ -286,6 +304,7 @@ function Shell() {
                   onGoToLog={() => selectScreen('log')}
                   openLogDate={openLogDate}
                   onOpenLog={openLogFromHistory}
+                  drafts={drafts}
                 />
               )}
             </main>
