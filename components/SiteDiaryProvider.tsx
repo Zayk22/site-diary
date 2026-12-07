@@ -171,7 +171,12 @@ function LoadingScreen() {
         <header className="app-header on-dark">
           <div className="app-header-inner">
             <div className="app-header-top loading-header-top">
-              <span className="app-brand">Site Diary</span>
+              <span className="app-brand">
+                {/* Plain img: the site is a static export, so next/image is not used. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-mark.svg" width={32} height={32} alt="" />
+                <span>Site Diary</span>
+              </span>
             </div>
           </div>
         </header>

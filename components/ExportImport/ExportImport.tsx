@@ -5,7 +5,7 @@ import { useSiteDiary } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useOfflineStatus } from '@/components/offlineStatus';
-import { CheckIcon, DashIcon, DataIcon, SendIcon } from '@/components/ui/Icons';
+import { CheckIcon, DashIcon, DataIcon, UploadIcon } from '@/components/ui/Icons';
 import { todayLocal } from '@/lib/date';
 import { exportAppData, importAppData } from '@/lib/storage/textStore';
 import type { AppData } from '@/lib/types';
@@ -150,7 +150,8 @@ export function ExportImport() {
           this browser.
         </p>
         <p className="data-last-line">
-          Nothing leaves this device. There is no account and nothing is sent over the internet.
+          There is no account. The app never uploads your data. It only leaves this device when
+          you choose to send or share it.
         </p>
         <p className="offline-line">
           {offline === 'ready' ? <CheckIcon /> : <DashIcon />}
@@ -228,7 +229,7 @@ export function ExportImport() {
         />
         <Button block onClick={() => fileInput.current?.click()}>
           <span className="photo-add-label">
-            <SendIcon />
+            <UploadIcon />
             Restore from backup
           </span>
         </Button>

@@ -377,7 +377,7 @@ Workspace rules that apply to every task:
 
 - [x] 18. Build the Photo_Manager
   - [x] 18.1 Implement `components/PhotoManager/`
-    - Add one camera control and one gallery control. Disable both at 6 photos and show the limit Notice.
+    - Add one "Add photos" control that opens the device file picker (camera and gallery). Disable it at 6 photos and show the limit Notice.
     - Use `planPhotoAdds` and `resizeAndCompressImage`. Add in the order chosen. Skip unreadable files with a Notice that names the file. Show how many were not added. Report save failures in plain words.
     - Show a thumbnail per photo, read from the Photo_Store, and a remove action with confirmation.
     - Show "Photo missing" when a stored photo cannot be found.

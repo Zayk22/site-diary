@@ -16,7 +16,12 @@ export function AppHeader({ siteName, location, onChangeSite }: AppHeaderProps) 
     <header className="app-header on-dark">
       <div className="app-header-inner">
         <div className="app-header-top">
-          <span className="app-brand">Site Diary</span>
+          <span className="app-brand">
+            {/* Plain img: the site is a static export, so next/image is not used. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-mark.svg" width={32} height={32} alt="" />
+            <span>Site Diary</span>
+          </span>
           <button type="button" className="header-btn" onClick={onChangeSite}>
             Change site
             <ChevronIcon />

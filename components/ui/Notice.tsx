@@ -7,6 +7,11 @@ export type NoticeVariant = 'info' | 'success' | 'warning' | 'error';
 export type NoticeProps = {
   variant?: NoticeVariant;
   children: ReactNode;
+  /**
+   * Buttons for the Notice (for example "Close"). Below 768px they sit under the message,
+   * full width. From 768px they sit to the right of the message.
+   */
+  actions?: ReactNode;
   className?: string;
 };
 
@@ -19,13 +24,18 @@ const TITLE: Record<NoticeVariant, string> = {
 };
 
 /** The one place that renders a Notice: black box, white text, yellow bar on the left. */
-export function Notice({ variant = 'info', children, className }: NoticeProps) {
-  const classes = ['notice', className ?? ''].filter(Boolean).join(' ');
+export function Notice({ variant = 'info', children, actions, className }: NoticeProps) {
+  const classes = ['notice', actions ? 'notice-has-actions' : '', className ?? '']
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div role="status" aria-live="polite" className={classes}>
-      <span className="notice-title">{TITLE[variant]}</span>
-      {children}
+      <div className="notice-body">
+        <span className="notice-title">{TITLE[variant]}</span>
+        {children}
+      </div>
+      {actions ? <div className="notice-actions">{actions}</div> : null}
     </div>
   );
 }

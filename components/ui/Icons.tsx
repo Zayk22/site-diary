@@ -71,6 +71,16 @@ export function DataIcon() {
   );
 }
 
+/** Upload tray: arrow pointing up out of a tray. */
+export function UploadIcon() {
+  return (
+    <Icon>
+      <path d="M12 15V3M7 8l5-5 5 5" />
+      <path d="M4 16v5h16v-5" />
+    </Icon>
+  );
+}
+
 /** Chevron pointing down. */
 export function ChevronIcon() {
   return (

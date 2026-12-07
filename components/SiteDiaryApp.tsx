@@ -89,34 +89,49 @@ function Messages({ onDownloadBackup }: { onDownloadBackup: (() => void) | null 
   const persistent: ReactNode[] = [];
   if (saveError) {
     persistent.push(
-      <Notice key="save" variant="error">
+      <Notice
+        key="save"
+        variant="error"
+        actions={
+          onDownloadBackup ? (
+            <Button block variant="primary" onClick={onDownloadBackup}>
+              {STARTUP_MESSAGES.downloadButton}
+            </Button>
+          ) : undefined
+        }
+      >
         {STARTUP_MESSAGES.notSaved}
         <span className="notice-extra">{saveError}</span>
-        {onDownloadBackup ? (
-          <Button block variant="primary" className="mt-3" onClick={onDownloadBackup}>
-            {STARTUP_MESSAGES.downloadButton}
-          </Button>
-        ) : null}
       </Notice>,
     );
   }
   if (corrupted && !corruptedClosed) {
     persistent.push(
-      <Notice key="corrupted" variant="error">
+      <Notice
+        key="corrupted"
+        variant="error"
+        actions={
+          <Button block onClick={() => setCorruptedClosed(true)}>
+            {STARTUP_MESSAGES.closeButton}
+          </Button>
+        }
+      >
         {STARTUP_MESSAGES.dataUnreadable}
-        <Button block className="mt-3" onClick={() => setCorruptedClosed(true)}>
-          {STARTUP_MESSAGES.closeButton}
-        </Button>
       </Notice>,
     );
   }
   if (!indexedDbAvailable && !photosClosed) {
     persistent.push(
-      <Notice key="photos" variant="warning">
+      <Notice
+        key="photos"
+        variant="warning"
+        actions={
+          <Button block onClick={() => setPhotosClosed(true)}>
+            {STARTUP_MESSAGES.closeButton}
+          </Button>
+        }
+      >
         {STARTUP_MESSAGES.photosUnavailable}
-        <Button block className="mt-3" onClick={() => setPhotosClosed(true)}>
-          {STARTUP_MESSAGES.closeButton}
-        </Button>
       </Notice>,
     );
   }
@@ -124,11 +139,15 @@ function Messages({ onDownloadBackup }: { onDownloadBackup: (() => void) | null 
   return (
     <div>
       {notice ? (
-        <Notice variant={notice.variant}>
+        <Notice
+          variant={notice.variant}
+          actions={
+            <Button block onClick={clearNotice}>
+              Close this message
+            </Button>
+          }
+        >
           {notice.text}
-          <Button block className="mt-3" onClick={clearNotice}>
-            Close this message
-          </Button>
         </Notice>
       ) : null}
       {persistent.slice(0, MAX_PERSISTENT)}

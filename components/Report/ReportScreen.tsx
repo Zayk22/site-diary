@@ -6,6 +6,7 @@ import { useSiteDiary } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { todayLocal } from '@/lib/date';
+import { formatLongDate } from '@/lib/dateNames';
 import { buildReport } from '@/lib/report';
 import { sortDailyLogsNewestFirst, sortMaterialRequests } from '@/lib/sorting';
 import { getPhoto } from '@/lib/storage/photoStore';
@@ -212,10 +213,10 @@ function ReportBody({
 
   return (
     <section className="report-screen" aria-labelledby="report-title">
-      <h1 id="report-title">Report for the owner</h1>
+      <h1 id="report-title">Daily report</h1>
       <p className="report-lead">This is exactly what will be sent.</p>
       <p className="small">
-        {site.name}, {log.logDate}
+        {site.name}, {formatLongDate(log.logDate)}
       </p>
 
       {manualAsk > 0 ? (
@@ -236,14 +237,15 @@ function ReportBody({
       ) : null}
 
       <div className="report-slip">
-        <span className="report-stamp">Not sent yet</span>
         <pre className="report-slip-text">{text}</pre>
       </div>
 
       <p className="report-photos">
         Photos in this log: <strong>{photoCount}</strong>
       </p>
-      <p className="report-photos-note">{SENDER_MESSAGES.photosNotInWhatsApp}</p>
+      <p className="report-photos-note">
+        {shareWorks ? SENDER_MESSAGES.photosShareAvailable : SENDER_MESSAGES.photosNotInWhatsApp}
+      </p>
 
       {shareWorks ? null : <Notice variant="info">{SENDER_MESSAGES.shareUnsupported}</Notice>}
 

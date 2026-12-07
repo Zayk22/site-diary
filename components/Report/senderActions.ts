@@ -25,6 +25,8 @@ export const SENDER_MESSAGES = {
   shareUnsupported:
     'Sharing with photos does not work on this device. Press "Copy report" instead.',
   shareFailed: 'The report was not shared. Press "Copy report" instead.',
+  photosShareAvailable:
+    'Send on WhatsApp sends the text only. Use Share with photos to include the photos.',
   photosNotInWhatsApp:
     'Photos are not sent with the WhatsApp message. Send them from your gallery.',
 } as const;

@@ -4,7 +4,7 @@
 
 Site Diary is a phone-first web app for a site supervisor. The supervisor records one daily site log per site, attaches photos, lists materials needed, and sends a clean plain-text report to the site owner over WhatsApp.
 
-The app runs only in the browser. It has no accounts, no server, no analytics and no network calls. Text data is kept in localStorage. Photos are kept in IndexedDB. Log dates are the user's local calendar date, stored as YYYY-MM-DD text, and are never converted through UTC.
+The app runs only in the browser. It has no accounts, no server and no analytics. It makes no network calls of its own except loading its own files, and your data is never uploaded. Text data is kept in localStorage. Photos are kept in IndexedDB. Log dates are the user's local calendar date, stored as YYYY-MM-DD text, and are never converted through UTC.
 
 Out of scope: accounts, roles, approvals, money or budgets, a server, AI, and analytics.
 
@@ -161,7 +161,7 @@ Assumptions made in this document:
 8. IF sharing fails for a reason other than the user cancelling, THEN THE Sender SHALL show a Notice that states the share failed and SHALL offer the Copy button.
 9. WHEN the Daily_Log has 0 Photos, THE Sender SHALL share the Report text alone.
 10. THE Sender SHALL make no network call other than opening the WhatsApp link that the user chose.
-11. THE Site_Diary SHALL state on the Report screen, in words, that Photos are not included in the WhatsApp message and must be sent separately from the gallery.
+11. WHERE sharing with Photos is available on the device, THE Site_Diary SHALL state on the Report screen, in words, that the WhatsApp message carries the text only and that "Share with photos" includes the Photos. Otherwise THE Site_Diary SHALL state, in words, that Photos are not sent with the WhatsApp message and must be sent from the gallery.
 
 ### Requirement 7: Browse history
 
