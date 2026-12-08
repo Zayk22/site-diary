@@ -2,6 +2,7 @@
 // The file holds text data only. It never holds photos or the current site.
 
 import { isValidLogDate } from "./date";
+import { MAX_PHOTOS_PER_LOG } from "./photo";
 import type {
   AppData,
   DailyLog,
@@ -21,7 +22,6 @@ const WEATHER = ["sunny", "cloudy", "rain"];
 const UNITS = ["bags", "pieces", "tonnes", "trips", "litres"];
 const URGENCIES = ["today", "this week", "later"];
 const STATUSES = ["requested", "ordered", "delivered"];
-const MAX_PHOTOS = 6;
 
 /** Builds the JSON text. Drops currentSiteId. Photos are never in AppData. */
 export function encodeExportFile(data: AppData): string {
@@ -76,7 +76,7 @@ function readLog(raw: unknown, n: number): Result<DailyLog> {
   if (typeof raw.problems !== "string") return bad(`${where} has no problems text.`);
   if (
     !Array.isArray(raw.photoIds) ||
-    raw.photoIds.length > MAX_PHOTOS ||
+    raw.photoIds.length > MAX_PHOTOS_PER_LOG ||
     !raw.photoIds.every((p) => typeof p === "string")
   ) {
     return bad(`${where} has a photo list that is not allowed.`);

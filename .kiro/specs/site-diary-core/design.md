@@ -273,7 +273,7 @@ export interface DailyLog {
   workersPresent: number | null; // integer 0-9999
   workDone: string;
   problems: string; // "" = none
-  photoIds: string[]; // up to 6, references StoredPhoto.id
+  photoIds: string[]; // up to 10, references StoredPhoto.id
 }
 
 export interface MaterialRequest {
@@ -419,9 +419,9 @@ For any Daily_Log with any number of Photos, removing one confirmed Photo SHALL 
 
 **Validates: Requirements 3.9**
 
-### Property 18: Adding photos never exceeds the 6-photo limit
+### Property 18: Adding photos never exceeds the 10-photo limit
 
-For any Daily_Log with between 0 and 6 existing Photos and any number of newly chosen image files, the number of Photos actually added SHALL equal the minimum of the number chosen and the number of remaining slots (6 minus existing count), and any files beyond that SHALL be reported as not added.
+For any Daily_Log with between 0 and 10 existing Photos and any number of newly chosen image files, the number of Photos actually added SHALL equal the minimum of the number chosen and the number of remaining slots (10 minus existing count), and any files beyond that SHALL be reported as not added.
 
 **Validates: Requirements 3.2, 3.13**
 
@@ -596,7 +596,7 @@ Error handling follows one rule throughout: a failure is reported with a Notice 
 - Sites, Daily_Logs, Material_Requests and AppData via `fc.record`-based arbitraries built from the Data Models, with domain-appropriate constraints (e.g. quantity generated as an integer cents value divided by 100 to guarantee ≤2 decimals).
 - Log_Dates via a custom arbitrary that picks real calendar dates (not just date-shaped strings), plus a separate "deliberately invalid" arbitrary (bad months, Feb 30/31, wrong separators, wrong digit counts) for the negative half of Property 12.
 - Arbitrary strings, including whitespace-only strings via `fc.stringOf(fc.constantFrom(' ', '\t', '\n'))`, for the validation-rejection properties (3, 8, 21).
-- Arbitrary image dimension pairs (positive integers) for Property 15, and arbitrary existing/chosen photo counts (0–6 and 0–10) for Property 18.
+- Arbitrary image dimension pairs (positive integers) for Property 15, and arbitrary existing/chosen photo counts (0–10 and 0–15) for Property 18.
 - Arbitrary malformed strings and mutated valid JSON (dropped fields, wrong enum values, wrong version) for Properties 35 and 37.
 - Arbitrary AppData for the `lib/appData.ts` properties, which also assert that the input AppData is deeply equal before and after each call (no mutation).
 

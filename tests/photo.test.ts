@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { computeResizedDimensions, planPhotoAdds, resizeAndCompressImage } from "@/lib/photo";
+import { MAX_PHOTOS_PER_LOG, computeResizedDimensions, planPhotoAdds, resizeAndCompressImage } from "@/lib/photo";
 
 interface FakeCanvas {
   width: number;
@@ -49,11 +49,11 @@ describe("planPhotoAdds", () => {
   });
 
   it("adds up to the limit and reports the rest", () => {
-    expect(planPhotoAdds(4, 5)).toEqual({ toAdd: 2, notAdded: 3 });
+    expect(planPhotoAdds(MAX_PHOTOS_PER_LOG - 2, 5)).toEqual({ toAdd: 2, notAdded: 3 });
   });
 
   it("adds nothing when full", () => {
-    expect(planPhotoAdds(6, 2)).toEqual({ toAdd: 0, notAdded: 2 });
+    expect(planPhotoAdds(MAX_PHOTOS_PER_LOG, 2)).toEqual({ toAdd: 0, notAdded: 2 });
   });
 });
 

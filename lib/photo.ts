@@ -9,7 +9,7 @@ export interface ImageDimensions {
 
 export const MAX_PHOTO_WIDTH = 1280;
 export const PHOTO_QUALITY = 0.7;
-export const MAX_PHOTOS_PER_LOG = 6;
+export const MAX_PHOTOS_PER_LOG = 10;
 
 /**
  * Width is the smaller of the original width and maxWidth. Height keeps the

@@ -22,7 +22,7 @@ export interface DailyLog {
   workersPresent: number | null; // whole number 0-9999
   workDone: string;
   problems: string; // "" means none
-  photoIds: string[]; // up to 6, references stored photo ids
+  photoIds: string[]; // up to MAX_PHOTOS_PER_LOG (lib/photo.ts), references stored photo ids
 }
 
 export interface MaterialRequest {

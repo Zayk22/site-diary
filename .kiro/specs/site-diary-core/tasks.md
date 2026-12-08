@@ -31,7 +31,7 @@ Workspace rules that apply to every task:
   - [x] 1.3 Write shared test helpers
     - Create `tests/helpers/memoryLocalStorage.ts`: an object with `getItem`, `setItem`, `removeItem`, and a switch to make `setItem` throw (quota and disabled cases).
     - Create `tests/helpers/memoryIndexedDb.ts`: stand-ins limited to the four photo store methods, with a switch to make writes fail and a way to simulate "unavailable".
-    - Create `tests/helpers/arbitraries.ts`: fast-check arbitraries for real calendar dates, invalid date strings, whitespace-only strings, Sites, Daily_Logs (up to 6 photo ids, unique per site and date), Material_Requests (quantity as integer cents divided by 100), and `AppData`.
+    - Create `tests/helpers/arbitraries.ts`: fast-check arbitraries for real calendar dates, invalid date strings, whitespace-only strings, Sites, Daily_Logs (up to 10 photo ids, unique per site and date), Material_Requests (quantity as integer cents divided by 100), and `AppData`.
     - _Requirements: 11.5, 11.6_
 
 - [x] 2. Implement Date_Utils (`lib/date.ts`)
@@ -203,7 +203,7 @@ Workspace rules that apply to every task:
 - [x] 8. Implement photo resizing (`lib/photo.ts`)
   - [x] 8.1 Implement the pure photo helpers
     - Write `computeResizedDimensions(original, maxWidth)`: width is the smaller of the original width and the max, height keeps the aspect ratio, rounded to the nearest pixel.
-    - Write a small pure helper `planPhotoAdds(existingCount, chosenCount, limit = 6)` that returns how many to add and how many were not added. This helper is not in the design. It gives Property 18 something to test.
+    - Write a small pure helper `planPhotoAdds(existingCount, chosenCount, limit = 10)` that returns how many to add and how many were not added. This helper is not in the design. It gives Property 18 something to test.
     - _Requirements: 3.2, 3.4, 3.5, 3.13_
 
   - [x] 8.2 Implement `resizeAndCompressImage`
@@ -216,7 +216,7 @@ Workspace rules that apply to every task:
     - **Validates: Requirements 3.4, 3.5**
 
   - [x]* 8.4 Write property test for the photo limit
-    - **Property 18: Adding photos never exceeds the 6-photo limit**
+    - **Property 18: Adding photos never exceeds the 10-photo limit**
     - **Validates: Requirements 3.2, 3.13**
 
   - [x]* 8.5 Write unit tests for resizing with a mocked canvas
@@ -377,7 +377,7 @@ Workspace rules that apply to every task:
 
 - [x] 18. Build the Photo_Manager
   - [x] 18.1 Implement `components/PhotoManager/`
-    - Add one "Add photos" control that opens the device file picker (camera and gallery). Disable it at 6 photos and show the limit Notice.
+    - Add one "Add photos" control that opens the device file picker (camera and gallery). Disable it at 10 photos and show the limit Notice.
     - Use `planPhotoAdds` and `resizeAndCompressImage`. Add in the order chosen. Skip unreadable files with a Notice that names the file. Show how many were not added. Report save failures in plain words.
     - Show a thumbnail per photo, read from the Photo_Store, and a remove action with confirmation.
     - Show "Photo missing" when a stored photo cannot be found.

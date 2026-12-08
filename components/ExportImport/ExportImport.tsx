@@ -1,14 +1,25 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSiteDiary } from '@/components/SiteDiaryProvider';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useOfflineStatus } from '@/components/offlineStatus';
 import { CheckIcon, DashIcon, DataIcon, UploadIcon } from '@/components/ui/Icons';
 import { todayLocal } from '@/lib/date';
+import { lastBackupLine, readLastBackup, writeLastBackup } from '@/lib/lastBackup';
 import { exportAppData, importAppData } from '@/lib/storage/textStore';
+import type { TextStorage } from '@/lib/storage/textStore';
 import type { AppData } from '@/lib/types';
+
+/** The browser's local storage, or null when it is turned off. Never throws. */
+function browserStorage(): TextStorage | null {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
 
 function scrollToTop(): void {
   window.scrollTo(0, 0);
@@ -75,6 +86,13 @@ export function ExportImport() {
   const [pending, setPending] = useState<PendingRestore | null>(null);
   // Set when the download could not start. The person can copy the text by hand.
   const [fallbackText, setFallbackText] = useState<string | null>(null);
+  // Date of the last backup download. Read after the first render, because storage is not
+  // there while the page is built.
+  const [lastBackup, setLastBackup] = useState<string | null>(null);
+
+  useEffect(() => {
+    setLastBackup(readLastBackup(browserStorage()));
+  }, []);
 
   const noSites = data.sites.length === 0;
 
@@ -85,9 +103,12 @@ export function ExportImport() {
 
   function download() {
     const text = exportAppData(data);
-    const fileName = `site-diary-backup-${todayLocal()}.json`;
+    const today = todayLocal();
+    const fileName = `site-diary-backup-${today}.json`;
     if (startDownload(text, fileName)) {
       setFallbackText(null);
+      // A failed write is silent. The download itself worked.
+      if (writeLastBackup(browserStorage(), today)) setLastBackup(today);
       notify('success', `Your backup is saved as ${fileName}. Photos are not in it.`);
     } else {
       setFallbackText(text);
@@ -184,6 +205,7 @@ export function ExportImport() {
             Download backup
           </span>
         </Button>
+        <p className="last-backup-line">{lastBackupLine(lastBackup)}</p>
         {fallbackText !== null ? (
           <div className="data-fallback">
             <label htmlFor="backup-text" className="field-label">

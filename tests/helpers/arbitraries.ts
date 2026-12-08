@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { MAX_PHOTOS_PER_LOG } from "@/lib/photo";
 import type {
   AppData,
   DailyLog,
@@ -133,7 +134,7 @@ export function dailyLogArb(
     workersPresent: fc.option(fc.integer({ min: 0, max: 9999 }), { nil: null }),
     workDone: trimmedTextArb(200),
     problems: fc.string({ maxLength: 200 }),
-    photoIds: fc.uniqueArray(fc.uuid(), { maxLength: 6 }),
+    photoIds: fc.uniqueArray(fc.uuid(), { maxLength: MAX_PHOTOS_PER_LOG }),
   });
 }
 

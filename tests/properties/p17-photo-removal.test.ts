@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import fc from "fast-check";
+import { MAX_PHOTOS_PER_LOG } from "@/lib/photo";
 import { createMemoryPhotoStore } from "../helpers/memoryIndexedDb";
 import { bytesArb, bytesOf, photoFor } from "../helpers/photoHelpers";
 
@@ -12,7 +13,7 @@ describe("photo removal", () => {
         fc.uuid(),
         fc.uniqueArray(fc.tuple(fc.uuid(), bytesArb), {
           minLength: 1,
-          maxLength: 6,
+          maxLength: MAX_PHOTOS_PER_LOG,
           selector: ([id]) => id,
         }),
         fc.nat(),

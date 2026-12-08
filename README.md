@@ -1,6 +1,6 @@
 # Site Diary
 
-A daily log for construction sites. A site supervisor records the day on a phone: date, weather, workers on site, work done, problems, up to six photos and the materials the site needs. The app turns that into a plain-text report and sends it over WhatsApp.
+A daily log for construction sites. A site supervisor records the day on a phone: date, weather, workers on site, work done, problems, up to 10 photos and the materials the site needs. The app turns that into a plain-text report and sends it over WhatsApp.
 
 It runs entirely in the browser. There is no account, no server and no analytics.
 
@@ -10,7 +10,7 @@ Built for the Silicon Valley Buildathon (build period 8 November to 15 December 
 
 ## What it does
 
-- **Daily log.** One log per site per day: weather, number of workers, work done, problems or delays, and up to 6 photos from the camera or gallery.
+- **Daily log.** One log per site per day: weather, number of workers, work done, problems or delays, and up to 10 photos from the camera or gallery.
 - **Live report preview.** On a wide screen the report builds beside the form as you type.
 - **Report.** The exact text that will be sent, with Copy, Send on WhatsApp, and Share with photos (where the browser can share files).
 - **Materials.** Requests for what the site needs, each moving through Requested, Ordered and Delivered. Open requests appear in the report.

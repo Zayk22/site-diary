@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { decodeExportFile, encodeExportFile } from "@/lib/exportFile";
+import { MAX_PHOTOS_PER_LOG } from "@/lib/photo";
 import {
   emptyAppData,
   exportAppData,
@@ -144,6 +145,17 @@ describe("Export_File", () => {
     const file = JSON.parse(exportAppData(makeData()));
     file.dailyLogs[0].logDate = "2023-02-29";
     expect(decodeExportFile(JSON.stringify(file)).ok).toBe(false);
+  });
+
+  it("accepts exactly the photo limit and rejects more than the limit", () => {
+    const withPhotos = (count: number) => {
+      const file = JSON.parse(exportAppData(makeData()));
+      file.dailyLogs[0].photoIds = Array.from({ length: count }, (_, i) => `p${i}`);
+      return JSON.stringify(file);
+    };
+    expect(MAX_PHOTOS_PER_LOG).toBe(10);
+    expect(decodeExportFile(withPhotos(MAX_PHOTOS_PER_LOG)).ok).toBe(true);
+    expect(decodeExportFile(withPhotos(MAX_PHOTOS_PER_LOG + 1)).ok).toBe(false);
   });
 
   it("rejects a log that points at a missing site", () => {

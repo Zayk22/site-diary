@@ -1195,6 +1195,19 @@ textarea.field-control {
   font-variant-numeric: tabular-nums;
 }
 
+/* Progress line under the Add photos button. The box is always there so screen readers
+   announce changes. It takes no space when it is empty. */
+.photo-progress {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-progress:empty {
+  display: none;
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1660,6 +1673,13 @@ textarea.field-control {
 
 .data-last-line {
   margin-bottom: 0;
+}
+
+/* The date of the last backup, directly under the Download backup button. */
+.last-backup-line {
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 /* The raw file input is hidden by size and clip, not display: none, so it stays a working

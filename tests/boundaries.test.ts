@@ -150,6 +150,7 @@ const PURE_MODULES = [
   "lib/sample.ts",
   "lib/units.ts",
   "lib/problemChips.ts",
+  "lib/lastBackup.ts",
 ];
 
 const STORAGE_MODULES = ["lib/storage/textStore.ts", "lib/storage/photoStore.ts"];

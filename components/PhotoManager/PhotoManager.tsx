@@ -27,6 +27,8 @@ export interface PhotoManagerProps {
   ensureLog: () => EnsureLogResult;
   /** Saves the new list of photo ids on the log. Returns an error text, or null when it worked. */
   onLink: (logId: string, photoIds: string[]) => string | null;
+  /** Changes when another log is opened (for example another date). Clears the status line. */
+  resetKey?: string;
 }
 
 interface LocalNotice {
@@ -38,7 +40,16 @@ function photosWord(count: number): string {
   return count === 1 ? '1 photo' : `${count} photos`;
 }
 
-export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps) {
+/** "4 photos added. 1 could not be added." or "No photos were added. 2 could not be added." */
+function doneText(added: number, failed: number): string {
+  const parts = [added > 0 ? `${photosWord(added)} added.` : 'No photos were added.'];
+  if (failed > 0) parts.push(`${failed} could not be added.`);
+  return parts.join(' ');
+}
+
+const STATUS_SHOWN_MS = 5000;
+
+export function PhotoManager({ photoIds, ensureLog, onLink, resetKey }: PhotoManagerProps) {
   const { indexedDbAvailable } = useSiteDiary();
   const inputRef = useRef<HTMLInputElement>(null);
   const [notices, setNotices] = useState<LocalNotice[]>([]);
@@ -46,6 +57,37 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
   const [storeBroken, setStoreBroken] = useState(false);
   const [removeId, setRemoveId] = useState<string | null>(null);
   const [resolved, setResolved] = useState<PhotoItem[]>([]);
+  // The line under the Add photos button: progress while adding, then the result.
+  const [status, setStatus] = useState('');
+  const mountedRef = useRef(true);
+  const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Goes up on every new action. A batch that started earlier then stops writing the status line.
+  const runRef = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (statusTimer.current !== null) clearTimeout(statusTimer.current);
+      statusTimer.current = null;
+    };
+  }, []);
+
+  /** Empties the status line and stops its timer. Marks the start of a new action. */
+  function clearStatus(): number {
+    if (statusTimer.current !== null) clearTimeout(statusTimer.current);
+    statusTimer.current = null;
+    runRef.current += 1;
+    setStatus('');
+    return runRef.current;
+  }
+
+  // A different log (another day) starts with an empty line.
+  useEffect(() => {
+    clearStatus();
+    // clearStatus only uses refs and a state setter, so it is safe to leave out of the list.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resetKey]);
 
   // ---- Thumbnails: read from the Photo_Store, one object URL each ----
   const idsKey = photoIds.join('|');
@@ -78,16 +120,23 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
   const unavailable = !indexedDbAvailable || storeBroken;
   const atLimit = photoIds.length >= MAX_PHOTOS_PER_LOG;
   const addDisabled = unavailable || atLimit || busy;
-  const disabledWord = unavailable ? 'Not available' : atLimit ? 'Limit reached' : 'Please wait';
+  const disabledWord = unavailable ? 'Not available' : atLimit ? 'Limit reached' : 'Adding...';
 
   // ---- Add ----
   async function addFiles(files: File[]): Promise<void> {
     if (files.length === 0 || busy) return;
     const plan = planPhotoAdds(photoIds.length, files.length);
+    const run = clearStatus();
     if (plan.toAdd === 0) {
       setNotices([{ variant: 'info', text: `You can add up to ${MAX_PHOTOS_PER_LOG} photos to one log.` }]);
       return;
     }
+
+    // The status line only changes while this batch is still the newest action and the
+    // component is still on screen.
+    const showStatus = (text: string) => {
+      if (mountedRef.current && runRef.current === run) setStatus(text);
+    };
 
     setBusy(true);
     setNotices([]);
@@ -95,16 +144,18 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
       // A new log is saved first, so the photos have a log to belong to.
       const ensured = ensureLog();
       if (!ensured.ok) {
-        setNotices([{ variant: 'error', text: ensured.message }]);
+        if (mountedRef.current) setNotices([{ variant: 'error', text: ensured.message }]);
         return;
       }
 
       const out: LocalNotice[] = [];
       let ids = [...photoIds];
       let added = 0;
+      const batch = files.slice(0, plan.toAdd);
 
       // One file at a time, in the order chosen.
-      for (const file of files.slice(0, plan.toAdd)) {
+      for (const [index, file] of batch.entries()) {
+        showStatus(`Adding photo ${index + 1} of ${batch.length}...`);
         let blob: Blob;
         try {
           blob = await resizeAndCompressImage(file);
@@ -131,7 +182,7 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
         if (!result.ok) {
           if (result.reason === PHOTO_MESSAGES.unavailable) {
             // The "cannot be saved on this device" Notice above says this. No second line.
-            setStoreBroken(true);
+            if (mountedRef.current) setStoreBroken(true);
           } else {
             out.push({ variant: 'error', text: `A photo was not saved. ${result.reason}` });
           }
@@ -153,19 +204,27 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
         added += 1;
       }
 
-      if (added > 0 || plan.notAdded > 0) {
-        const parts: string[] = [];
-        if (added > 0) parts.push(`${photosWord(added)} added.`);
-        if (plan.notAdded > 0) {
-          parts.push(
-            `${plan.notAdded} ${plan.notAdded === 1 ? 'was' : 'were'} not added because the limit is ${MAX_PHOTOS_PER_LOG}.`,
-          );
-        }
-        out.push({ variant: added > 0 ? 'success' : 'warning', text: parts.join(' ') });
+      // The status line says how many were added. The Notice only covers the files that
+      // were left out because of the limit, so the same fact is not said twice.
+      if (plan.notAdded > 0) {
+        out.push({
+          variant: 'warning',
+          text: `${plan.notAdded} ${plan.notAdded === 1 ? 'was' : 'were'} not added because the limit is ${MAX_PHOTOS_PER_LOG}.`,
+        });
       }
-      setNotices(out);
+
+      if (mountedRef.current) {
+        setNotices(out);
+        if (runRef.current === run) {
+          setStatus(doneText(added, batch.length - added));
+          statusTimer.current = setTimeout(() => {
+            statusTimer.current = null;
+            if (mountedRef.current && runRef.current === run) setStatus('');
+          }, STATUS_SHOWN_MS);
+        }
+      }
     } finally {
-      setBusy(false);
+      if (mountedRef.current) setBusy(false);
     }
   }
 
@@ -181,7 +240,9 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
   async function confirmRemove(): Promise<void> {
     const id = removeId;
     setRemoveId(null);
-    if (id === null) return;
+    // Not while photos are being added: the two would race on the list of ids.
+    if (id === null || busy) return;
+    clearStatus();
 
     const ensured = ensureLog();
     if (!ensured.ok) {
@@ -237,7 +298,13 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
         </Notice>
       ))}
 
-      <PhotoGrid items={items} onRemove={setRemoveId} />
+      <PhotoGrid
+        items={items}
+        onRemove={(id) => {
+          // Ignored while photos are being added. The line under the Add photos button says so.
+          if (!busy) setRemoveId(id);
+        }}
+      />
 
       {/* One hidden picker. The phone offers camera and gallery. The button below opens it. */}
       <input
@@ -264,6 +331,11 @@ export function PhotoManager({ photoIds, ensureLog, onLink }: PhotoManagerProps)
           Add photos
         </span>
       </Button>
+
+      {/* Always in the page, so a screen reader notices when its text changes. */}
+      <p className="photo-progress" role="status" aria-live="polite">
+        {status}
+      </p>
 
       <ConfirmDialog
         open={removeId !== null}

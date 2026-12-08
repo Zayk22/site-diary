@@ -24,7 +24,7 @@ Components:
 - Text area for work done: white with faint ruled lines every 30px.
 - Progress strip on the log screen: four small bars labelled Weather, Workers, Work done, Photos. A bar is filled ink when that part has a value, outlined when it is empty. Derived from the log, nothing stored.
 - Date block on the log screen: the day number at 76px, weight 800, with the weekday and "Month Year" beside it, and a "Change date" underlined link.
-- Photo grid: three columns, 3px ink borders, a dashed "Add photo" tile with a camera icon, and a "2 of 6" counter in the label.
+- Photo grid: three columns, 3px ink borders, a dashed "Add photo" tile with a camera icon, and a "2 of 10" counter in the label.
 - Material ticket: paper card with a 3px border. Item name (20px, 800) and an urgency tag on the left; the quantity (30px, 800) with its unit below on the right. A three-step status track (Requested, Ordered, Delivered) with the current step in ink fill and white text. A full-width yellow button below moves it to the next step ("Mark as ordered", "Mark as delivered"). A delivered ticket has a dashed border, a struck-through name and no button.
 - Report slip: a paper-white block with a 3px ink outline holding the exact report text, monospace 14.5px. The slip scrolls with the page. Under it: "Open in WhatsApp" (yellow), then "Copy text" and "Share with photos" side by side.
 - Notices: a black box, white text, a 8px yellow bar on the left, starting with a word such as "Problem." or "Done." (role="status").

@@ -90,8 +90,8 @@ Assumptions made in this document:
 #### Acceptance Criteria
 
 1. THE Photo_Manager SHALL provide one "Add photos" control that opens the device file picker, so that the phone offers the camera and the gallery.
-2. THE Photo_Manager SHALL allow from 0 to 6 Photos on one Daily_Log.
-3. WHEN a Daily_Log already has 6 Photos, THE Photo_Manager SHALL disable the add control and show a Notice that states the limit of 6 Photos.
+2. THE Photo_Manager SHALL allow from 0 to 10 Photos on one Daily_Log.
+3. WHEN a Daily_Log already has 10 Photos, THE Photo_Manager SHALL disable the add control and show a Notice that states the limit of 10 Photos.
 4. WHEN the user adds a Photo, THE Photo_Manager SHALL resize the image so that its width is at most 1280 pixels, keeping the aspect ratio.
 5. WHEN the user adds a Photo that is 1280 pixels wide or narrower, THE Photo_Manager SHALL keep its width unchanged.
 6. WHEN the user adds a Photo, THE Photo_Manager SHALL compress the resized image before saving it.

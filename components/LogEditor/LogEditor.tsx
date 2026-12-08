@@ -39,6 +39,8 @@ export interface LogEditorProps {
 /** Form values as text, so a half-typed value is never lost. */
 type FormValues = LogDraft;
 
+const NO_WORK_TEXT = 'No work today.';
+
 const BLANK: FormValues = { weather: null, workers: '', workDone: '', problems: '' };
 
 function sameValues(a: FormValues, b: FormValues): boolean {
@@ -335,6 +337,19 @@ function LogEditorForm({
     return () => onPreviewChange?.('');
   }, [onPreviewChange]);
 
+  // After "No work today", the button turns off. Focus moves to the Work done field, with the
+  // cursor at the end, once the field holds the new text.
+  const workDoneBox = useRef<HTMLDivElement>(null);
+  const pendingWorkDoneFocus = useRef(false);
+  useEffect(() => {
+    if (!pendingWorkDoneFocus.current || values.workDone !== NO_WORK_TEXT) return;
+    pendingWorkDoneFocus.current = false;
+    const field = workDoneBox.current?.querySelector('textarea');
+    if (!field) return;
+    field.focus({ preventScroll: false });
+    field.setSelectionRange(field.value.length, field.value.length);
+  }, [values.workDone]);
+
   return (
     <section className="log-editor" aria-labelledby="log-title">
       <h1 id="log-title" ref={titleRef} tabIndex={-1}>
@@ -369,22 +384,27 @@ function LogEditorForm({
         error={errors.workers}
       />
 
-      <TextField
-        multiline
-        rows={4}
-        label="Work done"
-        hint="What was built or finished today. Example: Finished first floor slab formwork."
-        className="ruled-field"
-        value={values.workDone}
-        error={errors.workDone}
-        onChange={(event) => edit('workDone', event.target.value, 'workDone')}
-      />
+      <div ref={workDoneBox}>
+        <TextField
+          multiline
+          rows={4}
+          label="Work done"
+          hint="What was built or finished today. Example: Finished first floor slab formwork."
+          className="ruled-field"
+          value={values.workDone}
+          error={errors.workDone}
+          onChange={(event) => edit('workDone', event.target.value, 'workDone')}
+        />
+      </div>
 
       <div className="action-gap">
         <Button
           disabled={values.workDone.trim() !== ''}
           disabledWord="Work is written"
-          onClick={() => edit('workDone', 'No work today.', 'workDone')}
+          onClick={() => {
+            pendingWorkDoneFocus.current = true;
+            edit('workDone', NO_WORK_TEXT, 'workDone');
+          }}
         >
           No work today
         </Button>
@@ -401,7 +421,12 @@ function LogEditorForm({
 
       <ProblemChips value={values.problems} onChange={(next) => edit('problems', next)} />
 
-      <PhotoManager photoIds={photoIds} ensureLog={ensureLog} onLink={linkPhotos} />
+      <PhotoManager
+        photoIds={photoIds}
+        ensureLog={ensureLog}
+        onLink={linkPhotos}
+        resetKey={date}
+      />
 
       {existing ? (
         <Button block onClick={() => setConfirmDelete(true)}>
