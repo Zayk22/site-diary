@@ -10,6 +10,15 @@ import {
   type ReportCase,
 } from "../helpers/reportInput";
 
+// Test-local rule: the singular word only when the quantity is exactly 1.
+const SINGULAR: Record<string, string> = {
+  bags: "bag",
+  pieces: "piece",
+  tonnes: "tonne",
+  trips: "trip",
+  litres: "litre",
+};
+
 // Lines that are not material items, the heading or the blank separator.
 const otherLines = (text: string): string[] =>
   linesOf(text).filter(
@@ -48,7 +57,7 @@ describe("report after a delivery", () => {
 
           // The remaining items are the old items with one copy of the delivered line removed.
           const r = c.requests[target];
-          const removed = `- ${r.itemName.trim()}: ${r.quantity} ${r.unit} (needed ${r.urgency})`;
+          const removed = `- ${r.itemName.trim()}: ${r.quantity} ${r.quantity === 1 ? SINGULAR[r.unit] : r.unit} (needed ${r.urgency})`;
           const rest = [...beforeItems];
           rest.splice(rest.indexOf(removed), 1);
           if (rest.length !== afterItems.length || !rest.every((l, i) => l === afterItems[i])) {

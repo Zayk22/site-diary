@@ -72,6 +72,23 @@ describe("buildReport", () => {
     );
   });
 
+  it("uses the singular unit for a quantity of exactly 1 and the plural otherwise", () => {
+    const base: ReportInput = {
+      siteName: SITE,
+      logDate: "2025-03-14",
+      weather: null,
+      workersPresent: null,
+      workDone: "Fixing doors.",
+      problems: "",
+      photoCount: 0,
+      openRequests: [request("r1", "Door handles", 1, "pieces", "today", "requested")],
+    };
+    expect(buildReport(base)).toContain("- Door handles: 1 piece (needed today)");
+
+    const two = { ...base, openRequests: [request("r1", "Door handles", 2, "pieces", "today", "requested")] };
+    expect(buildReport(two)).toContain("- Door handles: 2 pieces (needed today)");
+  });
+
   it("leaves out the materials section and heading when every request is delivered", () => {
     const input: ReportInput = {
       siteName: SITE,

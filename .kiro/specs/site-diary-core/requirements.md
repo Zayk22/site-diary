@@ -144,6 +144,7 @@ Assumptions made in this document:
 15. WHEN the user opens the Report screen for a Daily_Log, THE Site_Diary SHALL show the Report text exactly as the Sender will send it.
 16. THE Report_Builder SHALL show the Log_Date as the weekday name, the day number without a leading zero, the month name and the year, separated by single spaces (for example "Saturday 5 December 2026"), worked out from the local date parts without UTC conversion.
 17. THE Report_Builder SHALL show the Weather starting with a capital letter ("Sunny", "Cloudy" or "Rain").
+18. THE Report_Builder and the Material_Manager SHALL show the singular form of the Unit when the quantity is exactly 1 and the plural form otherwise.
 
 ### Requirement 6: Send the report
 

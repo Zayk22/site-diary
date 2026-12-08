@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/Button';
 import type { MaterialRequest } from '@/lib/types';
+import { unitLabel } from '@/lib/units';
 import { STATUS_CHOICES, nextStatus, urgencyLabel } from './choices';
 
 export interface MaterialTicketProps {
@@ -30,7 +31,7 @@ export function MaterialTicket({ request, onNext, onEdit, onDelete }: MaterialTi
         </div>
         <div className="ticket-qty">
           <span className="ticket-qty-number">{request.quantity}</span>
-          <span className="ticket-qty-unit">{request.unit}</span>
+          <span className="ticket-qty-unit">{unitLabel(request.unit, request.quantity)}</span>
         </div>
       </div>
 

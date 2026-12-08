@@ -5,8 +5,16 @@ import { sortMaterialRequests } from "@/lib/sorting";
 import type { MaterialRequest } from "@/lib/types";
 import { linesOf, materialLines, reportCaseArb, toReportInput } from "../helpers/reportInput";
 
+// Test-local rule: the singular word only when the quantity is exactly 1.
+const SINGULAR: Record<string, string> = {
+  bags: "bag",
+  pieces: "piece",
+  tonnes: "tonne",
+  trips: "trip",
+  litres: "litre",
+};
 const expectedLine = (r: MaterialRequest): string =>
-  `- ${r.itemName.trim()}: ${r.quantity} ${r.unit} (needed ${r.urgency})`;
+  `- ${r.itemName.trim()}: ${r.quantity} ${r.quantity === 1 ? SINGULAR[r.unit] : r.unit} (needed ${r.urgency})`;
 
 describe("report materials section", () => {
   // Feature: site-diary-core, Property 26: The materials section exactly mirrors the Open_Requests in display order

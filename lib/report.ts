@@ -17,6 +17,7 @@ import type { LogDate } from "./date";
 import { formatLongDate } from "./dateNames";
 import { sortMaterialRequests } from "./sorting";
 import type { MaterialRequest, Weather } from "./types";
+import { formatQuantityWithUnit } from "./units";
 
 const WEATHER_TEXT: Record<Weather, string> = {
   sunny: "Sunny",
@@ -49,7 +50,7 @@ function field(label: string, value: string): string | null {
 }
 
 function requestLine(request: MaterialRequest): string {
-  return `- ${request.itemName.trim()}: ${request.quantity} ${request.unit} (needed ${request.urgency})`;
+  return `- ${request.itemName.trim()}: ${formatQuantityWithUnit(request.quantity, request.unit)} (needed ${request.urgency})`;
 }
 
 export function buildReport(input: ReportInput): string {

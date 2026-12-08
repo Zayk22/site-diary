@@ -148,6 +148,7 @@ const PURE_MODULES = [
   "lib/appData.ts",
   "lib/validation.ts",
   "lib/sample.ts",
+  "lib/units.ts",
 ];
 
 const STORAGE_MODULES = ["lib/storage/textStore.ts", "lib/storage/photoStore.ts"];

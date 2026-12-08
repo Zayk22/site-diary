@@ -372,6 +372,7 @@ function LogEditorForm({
         multiline
         rows={4}
         label="Work done"
+        hint="What was built or finished today. Example: Finished first floor slab formwork."
         className="ruled-field"
         value={values.workDone}
         error={errors.workDone}
@@ -382,7 +383,7 @@ function LogEditorForm({
         multiline
         rows={3}
         label="Problems or delays"
-        hint="Optional."
+        hint="Delays, shortages, accidents or absent workers. Leave empty if there were none."
         value={values.problems}
         onChange={(event) => edit('problems', event.target.value)}
       />

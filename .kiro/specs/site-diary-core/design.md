@@ -194,7 +194,7 @@ export interface ReportInput {
 export function buildReport(input: ReportInput): string;
 ```
 
-Pure function: no `Date`, no storage, no DOM. Builds a list of optional lines (each `[label, value] | null`), filters out `null`s and blank values, then joins with `\n`. The materials section is built the same way: if `openRequests` is empty, the whole section (including its heading) is omitted; otherwise each request becomes one line in the given order.
+Pure function: no `Date`, no storage, no DOM. Builds a list of optional lines (each `[label, value] | null`), filters out `null`s and blank values, then joins with `\n`. The materials section is built the same way: if `openRequests` is empty, the whole section (including its heading) is omitted; otherwise each request becomes one line in the given order. The unit word comes from `lib/units.ts` (`unitLabel`): singular when the quantity is exactly 1, plural otherwise.
 
 ### `lib/whatsapp.ts`
 
