@@ -21,7 +21,7 @@ function readWhole(text: string): number | null {
 
 export function WorkersStepper({ value, onChange, error }: WorkersStepperProps) {
   const ids = makeFieldIds(useId());
-  const hint = 'Optional. Leave empty if you do not know.';
+  const hint = 'Optional. Tap the number to type it. 0 means nobody came. Leave empty if you do not know.';
 
   function decrease() {
     const n = readWhole(value);
@@ -43,6 +43,8 @@ export function WorkersStepper({ value, onChange, error }: WorkersStepperProps) 
           id={ids.control}
           type="text"
           inputMode="numeric"
+          pattern="[0-9]*"
+          enterKeyHint="done"
           autoComplete="off"
           className="stepper-input"
           value={value}

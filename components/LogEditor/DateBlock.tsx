@@ -2,7 +2,9 @@
 
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { CheckIcon } from '@/components/ui/Icons';
 import { TextField } from '@/components/ui/TextField';
+import { shiftLogDate, todayLocal } from '@/lib/date';
 import { describeLogDate } from './dateText';
 
 export interface DateBlockProps {
@@ -27,6 +29,21 @@ export function DateBlock({ date, error, onApply, movesLog }: DateBlockProps) {
     setOpen(true);
   }
 
+  // Local calendar dates only. Never UTC.
+  const today = todayLocal();
+  const quick = [
+    { label: 'Today', date: today },
+    { label: 'Yesterday', date: shiftLogDate(today, -1) },
+  ];
+
+  /** Uses the same handler as the date box. Does nothing when the date is already chosen. */
+  function pickQuick(newDate: string) {
+    if (newDate === date) return;
+    onApply(newDate);
+    // Keeps the open date box in step with the chosen day.
+    if (open) setDraft(newDate);
+  }
+
   function apply() {
     if (onApply(draft)) setOpen(false);
   }
@@ -38,16 +55,31 @@ export function DateBlock({ date, error, onApply, movesLog }: DateBlockProps) {
         <div className="date-text">
           <span className="date-weekday">{shown.weekday}</span>
           <span className="date-month">{shown.monthYear}</span>
-          <button
-            type="button"
-            className="date-change"
-            aria-expanded={open}
-            aria-describedby={error && !open ? errorId : undefined}
-            onClick={() => (open ? setOpen(false) : openPicker())}
-          >
-            Change date
-          </button>
         </div>
+      </div>
+      <div className="date-actions">
+        <Button
+          aria-expanded={open}
+          aria-describedby={error && !open ? errorId : undefined}
+          onClick={() => (open ? setOpen(false) : openPicker())}
+        >
+          Change date
+        </Button>
+        {quick.map((q) => {
+          const selected = q.date === date;
+          return (
+            <Button
+              key={q.label}
+              className={selected ? 'btn-selected' : ''}
+              aria-pressed={selected}
+              onClick={() => pickQuick(q.date)}
+            >
+              {selected ? <CheckIcon /> : null}
+              <span>{q.label}</span>
+              {selected ? <span className="btn-mark">(selected)</span> : null}
+            </Button>
+          );
+        })}
       </div>
       {open ? (
         <div className="date-picker">

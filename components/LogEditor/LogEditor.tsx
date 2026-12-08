@@ -16,6 +16,7 @@ import { sortMaterialRequests } from '@/lib/sorting';
 import type { DailyLog, Site, Weather } from '@/lib/types';
 import { validateWorkersPresent } from '@/lib/validation';
 import { DateBlock } from './DateBlock';
+import { ProblemChips } from './ProblemChips';
 import { ProgressStrip } from './ProgressStrip';
 import { buildPreviewText } from './previewText';
 import { WeatherChoice } from './WeatherChoice';
@@ -379,6 +380,16 @@ function LogEditorForm({
         onChange={(event) => edit('workDone', event.target.value, 'workDone')}
       />
 
+      <div className="action-gap">
+        <Button
+          disabled={values.workDone.trim() !== ''}
+          disabledWord="Work is written"
+          onClick={() => edit('workDone', 'No work today.', 'workDone')}
+        >
+          No work today
+        </Button>
+      </div>
+
       <TextField
         multiline
         rows={3}
@@ -387,6 +398,8 @@ function LogEditorForm({
         value={values.problems}
         onChange={(event) => edit('problems', event.target.value)}
       />
+
+      <ProblemChips value={values.problems} onChange={(next) => edit('problems', next)} />
 
       <PhotoManager photoIds={photoIds} ensureLog={ensureLog} onLink={linkPhotos} />
 
