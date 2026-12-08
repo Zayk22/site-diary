@@ -1,6 +1,7 @@
 'use client';
 
 import { CheckIcon } from '@/components/ui/Icons';
+import { addSentence, hasSentence, removeSentence } from '@/lib/problemChips';
 
 const CHIPS: ReadonlyArray<{ label: string; sentence: string }> = [
   { label: 'Rain', sentence: 'Rain stopped work.' },
@@ -10,13 +11,6 @@ const CHIPS: ReadonlyArray<{ label: string; sentence: string }> = [
   { label: 'No money', sentence: 'Waiting for payment.' },
   { label: 'Security', sentence: 'Security issue on site.' },
 ];
-
-/** The text with the sentence added on a new line. Unchanged when it is already there. */
-export function addSentence(text: string, sentence: string): string {
-  if (text.includes(sentence)) return text;
-  const base = text.trimEnd();
-  return base === '' ? sentence : `${base}\n${sentence}`;
-}
 
 export interface ProblemChipsProps {
   /** The current problems text. */
@@ -33,21 +27,22 @@ export function ProblemChips({ value, onChange }: ProblemChipsProps) {
       </span>
       <div className="chip-row">
         {CHIPS.map((chip) => {
-          const added = value.includes(chip.sentence);
+          const added = hasSentence(value, chip.sentence);
           return (
             <button
               key={chip.label}
               type="button"
               className="chip"
               aria-pressed={added}
-              aria-disabled={added ? true : undefined}
               onClick={() => {
-                if (!added) onChange(addSentence(value, chip.sentence));
+                onChange(
+                  added ? removeSentence(value, chip.sentence) : addSentence(value, chip.sentence),
+                );
               }}
             >
               {added ? <CheckIcon /> : null}
               <span>{chip.label}</span>
-              {added ? <span className="chip-mark">Added</span> : null}
+              {added ? <span className="chip-mark">Added. Tap to remove</span> : null}
             </button>
           );
         })}

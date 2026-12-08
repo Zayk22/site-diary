@@ -1012,9 +1012,11 @@ textarea.field-control {
   cursor: pointer;
 }
 
-.chip[aria-disabled="true"] {
+.chip[aria-pressed="true"] {
   border-style: dashed;
-  cursor: default;
+  flex-wrap: wrap;
+  max-width: 100%;
+  text-align: left;
 }
 
 .chip-mark {
