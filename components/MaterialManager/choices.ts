@@ -30,12 +30,8 @@ export function statusLabel(status: RequestStatus): string {
   return STATUS_CHOICES.find((c) => c.value === status)?.label ?? status;
 }
 
-/** The next step after this status, or null when the request is delivered. */
-export function nextStatus(status: RequestStatus): RequestStatus | null {
-  if (status === 'requested') return 'ordered';
-  if (status === 'ordered') return 'delivered';
-  return null;
-}
+// The status order lives in lib/requestStatus.ts. Re-exported so the screen imports from one place.
+export { nextStatus, previousStatus } from '@/lib/requestStatus';
 
 export function isUnit(value: string): value is Unit {
   return UNIT_CHOICES.some((c) => c.value === value);

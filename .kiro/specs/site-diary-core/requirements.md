@@ -120,6 +120,7 @@ Assumptions made in this document:
 9. WHEN the user edits the item name, quantity, Unit or Urgency of a Material_Request, THE Material_Manager SHALL save the changes in the Text_Store.
 10. WHEN the user deletes a Material_Request after confirming, THE Material_Manager SHALL delete it from the Text_Store.
 11. THE Material_Manager SHALL show Open_Requests before delivered requests, and within each group SHALL show earlier Urgency first in the order today, this week, later.
+12. WHEN the user moves a Material_Request back one step (delivered to ordered, or ordered to requested), THE Material_Manager SHALL save the earlier Status in the Text_Store and keep every other field of the Material_Request unchanged, and a Material_Request moved back from delivered SHALL appear in the Report again as an Open_Request. A Material_Request with Status requested has no earlier step.
 
 ### Requirement 5: Build the daily report
 

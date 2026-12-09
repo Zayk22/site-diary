@@ -10,7 +10,7 @@ import type { MaterialRequest } from '@/lib/types';
 import { MaterialForm } from './MaterialForm';
 import type { MaterialFormValues } from './MaterialForm';
 import { MaterialTicket } from './MaterialTicket';
-import { nextStatus } from './choices';
+import { nextStatus, previousStatus } from './choices';
 
 function scrollToTop(): void {
   window.scrollTo(0, 0);
@@ -81,6 +81,24 @@ export function MaterialManager() {
     focusTitle();
   }
 
+  // Undo for a status change: the same save call as markNext, one step back. The tapped button
+  // disappears (the ticket changes section or loses its back button), so focus goes to the heading.
+  function markBack(request: MaterialRequest) {
+    const status = previousStatus(request.status);
+    if (status === null) return;
+    const result = updateMaterialRequest(request.id, { status });
+    if (result.ok) {
+      showNotice({
+        variant: 'success',
+        text: status === 'ordered' ? 'Moved back to Ordered.' : 'Moved back to Requested.',
+      });
+    } else {
+      showNotice({ variant: 'error', text: result.error });
+    }
+    scrollToTop();
+    focusTitle();
+  }
+
   function renderList(list: MaterialRequest[]) {
     return (
       <ul className="m-0 list-none p-0">
@@ -118,6 +136,7 @@ export function MaterialManager() {
               key={request.id}
               request={request}
               onNext={markNext}
+              onBack={markBack}
               onEdit={(r) => {
                 setAdding(false);
                 setEditingId(r.id);

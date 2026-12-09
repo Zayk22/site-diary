@@ -468,16 +468,6 @@
     ],
     "24. Wire all screens into the shell": [
       {
-        "executionId": "c67fe4a6-0f1c-4140-8361-17cb0f76ec5b",
-        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
-        "timestamp": 1796635330565
-      },
-      {
-        "executionId": "c67fe4a6-0f1c-4140-8361-17cb0f76ec5b",
-        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
-        "timestamp": 1796635402771
-      },
-      {
         "executionId": "a2a83d63-d36a-4454-94ca-940522121226",
         "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
         "timestamp": 1796727446723
@@ -516,6 +506,16 @@
         "executionId": "27e1d8bc-1cd3-4df7-81df-12a260296be1",
         "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
         "timestamp": 1796733474802
+      },
+      {
+        "executionId": "25fd0877-0c99-4074-aa94-9b19fe02a0e9",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796820022327
+      },
+      {
+        "executionId": "25fd0877-0c99-4074-aa94-9b19fe02a0e9",
+        "chatSessionId": "sess_a1ed6c3f-4cc5-4f9d-804d-81d2dda05aed",
+        "timestamp": 1796820198321
       }
     ],
     "25. Final checkpoint - Ensure all tests pass": [

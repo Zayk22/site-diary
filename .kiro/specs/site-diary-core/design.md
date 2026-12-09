@@ -57,7 +57,7 @@ Pure modules (green) import only plain JS/TS and are the property-test surface. 
 
 ### Module boundaries (Requirement 11)
 
-- `lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/photo.ts` (the pure resize-math part), `lib/sorting.ts`, `lib/exportFile.ts` (the pure encode/decode part), `lib/appData.ts`, `lib/validation.ts`, `lib/sample.ts`: no imports from `app/`, `components/`, React, or browser globals (`window`, `document`, `localStorage`, `indexedDB`). Enforced by convention and spot-checked in review; these modules only take plain data in and return plain data out.
+- `lib/date.ts`, `lib/report.ts`, `lib/whatsapp.ts`, `lib/photo.ts` (the pure resize-math part), `lib/sorting.ts`, `lib/exportFile.ts` (the pure encode/decode part), `lib/appData.ts`, `lib/requestStatus.ts`, `lib/validation.ts`, `lib/sample.ts`: no imports from `app/`, `components/`, React, or browser globals (`window`, `document`, `localStorage`, `indexedDB`). Enforced by convention and spot-checked in review; these modules only take plain data in and return plain data out.
 - `lib/storage/textStore.ts`: owns all `localStorage` calls. Exposes `load()`, `save(data)`, `exportData()`, `importData(json)`. Delegates parsing/validation to `lib/exportFile.ts` so the store itself has little logic.
 - `lib/storage/photoStore.ts`: owns all `indexedDB` calls. Exposes `putPhoto`, `getPhoto`, `deletePhoto`, `deletePhotosForLog`.
 - UI components call only the storage adapters and pure modules, never `localStorage`/`indexedDB` directly.
@@ -140,6 +140,8 @@ export function addMaterialRequest(data: AppData, request: Omit<MaterialRequest,
 export function updateMaterialRequest(data: AppData, requestId: string, changes: Partial<Omit<MaterialRequest, "id" | "siteId">>): AppData;
 export function deleteMaterialRequest(data: AppData, requestId: string): AppData;
 ```
+
+`updateMaterialRequest` accepts any Status, so a request can move in either direction. The order of the steps lives in `lib/requestStatus.ts`: `nextStatus(status)` (requested to ordered, ordered to delivered, delivered to `null`) and `previousStatus(status)` (delivered to ordered, ordered to requested, requested to `null`). Both read a `Record<RequestStatus, ...>`, so a new Status will not compile until it is placed. The Material_Manager moves a request with `updateMaterialRequest(data, id, { status })`, forward ("Mark as ordered", "Mark as delivered") or back ("Back to Ordered", "Back to Requested"). There is no second code path, so every other field, the other requests and the array order stay as they were (Requirement 4.12).
 
 Photo bytes live in IndexedDB, so these functions only drop the `photoIds` that go with a removed log or site. Before calling `deleteSite` or `deleteLog`, the provider reads the affected `photoIds` from the current data and then calls `photoStore.deletePhoto` for each.
 
@@ -566,6 +568,14 @@ For any injected "today" date, loading the sample data SHALL create three Daily_
 **Validates: Requirements 9.3**
 
 **Code under test:** `buildSampleData` in `lib/sample.ts`, with `shiftLogDate` in `lib/date.ts`.
+
+### Property 42: Moving a Material_Request forward then back returns the original request
+
+For any AppData and any Material_Request in it whose Status has a next step, moving it to that next Status and then to the previous Status of the result SHALL give AppData equal to the original. For any request whose Status has a previous step, moving back and then forward SHALL also give AppData equal to the original.
+
+**Validates: Requirements 4.12**
+
+**Code under test:** `nextStatus` and `previousStatus` in `lib/requestStatus.ts`, with `updateMaterialRequest` in `lib/appData.ts`.
 
 ## Error Handling
 

@@ -3,11 +3,13 @@
 import { Button } from '@/components/ui/Button';
 import type { MaterialRequest } from '@/lib/types';
 import { unitLabel } from '@/lib/units';
-import { STATUS_CHOICES, nextStatus, urgencyLabel } from './choices';
+import { STATUS_CHOICES, nextStatus, previousStatus, urgencyLabel } from './choices';
 
 export interface MaterialTicketProps {
   request: MaterialRequest;
   onNext: (request: MaterialRequest) => void;
+  /** Moves the request back one step. The button shows only when there is an earlier step. */
+  onBack?: (request: MaterialRequest) => void;
   onEdit: (request: MaterialRequest) => void;
   onDelete: (request: MaterialRequest) => void;
 }
@@ -17,10 +19,16 @@ const NEXT_LABEL = {
   delivered: 'Mark as delivered',
 } as const;
 
+const BACK_LABEL = {
+  requested: 'Back to Requested',
+  ordered: 'Back to Ordered',
+} as const;
+
 /** One request: name and urgency on the left, quantity on the right, a three-step status track. */
-export function MaterialTicket({ request, onNext, onEdit, onDelete }: MaterialTicketProps) {
+export function MaterialTicket({ request, onNext, onBack, onEdit, onDelete }: MaterialTicketProps) {
   const delivered = request.status === 'delivered';
   const next = nextStatus(request.status);
+  const previous = previousStatus(request.status);
 
   return (
     <li className={delivered ? 'ticket ticket-delivered' : 'ticket'}>
@@ -53,6 +61,17 @@ export function MaterialTicket({ request, onNext, onEdit, onDelete }: MaterialTi
       {next && (next === 'ordered' || next === 'delivered') ? (
         <Button variant="primary" block className="mt-3" onClick={() => onNext(request)}>
           {NEXT_LABEL[next]}
+        </Button>
+      ) : null}
+
+      {onBack && (previous === 'requested' || previous === 'ordered') ? (
+        <Button
+          variant="secondary"
+          block
+          className="mt-3 min-h-[56px]"
+          onClick={() => onBack(request)}
+        >
+          {BACK_LABEL[previous]}
         </Button>
       ) : null}
 
