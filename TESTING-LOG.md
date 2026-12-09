@@ -14,6 +14,7 @@ Template for every row: date, who, step, what went wrong or felt slow, what chan
 | 2026-12-08 | AI-simulated site-worker personas (not real users) | Work done and Problems fields | A persona answered "Yes" or "No" instead of describing the day. | Help text added under both fields. |
 | 2026-12-08 | AI-simulated personas (not real users) | Date, workers, photos, problems | Ideas only: a quick "Yesterday" date, tap-to-add problem chips, "No work today", a hint that the workers number can be typed, room for more photos. | Added: Today and Yesterday buttons, problem chips (tap again to remove), "No work today", workers hint, photo limit 6 to 10, photo progress text, a "Last backup" line. |
 | 2026-12-09 | Developer, own phone, normal window | Full run: new log, photos, report, WhatsApp, offline | [Fill in after your run: time taken, anything that was slow or confusing.] | [Fill in.] |
+| 2026-12-09 | Developer, preparing screenshots | Materials | A material was marked Ordered by mistake and could not be undone. | Requests can now move back one step (Delivered to Ordered, Ordered to Requested). Test added. |
 | 2026-12-08 | Site worker (link sent, no reply yet) | Whole app | No feedback received. | None. |
 
 ## Not tested
